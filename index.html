@@ -101,7 +101,7 @@ footer{padding:8px 16px 12px}
 <div class="panel"><div class="ctl"><div class="seg" id="garden" role="group" aria-label="정원"><button data-v="lemon" aria-pressed="true">레몬</button><button data-v="olive" aria-pressed="false">올리브</button><button data-v="pomegranate" aria-pressed="false">석류</button></div></div><div class="ctl"><div class="seg" id="mode" role="group" aria-label="시간"><button data-v="light" aria-pressed="true">낮</button><button data-v="dark" aria-pressed="false">밤</button></div></div><div class="ctl"><div class="seg" id="device" role="group" aria-label="화면"><button data-v="" aria-pressed="true">모바일</button><button data-v="-pc" aria-pressed="false">PC</button></div></div></div>
 <a id="full" href="lemon-light.jpg" target="_blank"><img id="shot" src="lemon-light.jpg" alt="테마 미리보기 (눌러서 크게 보기)"></a>
 <div class="swatch" id="swatch"></div>
-<a class="btn main wide" id="get" href="lemon_grove_light.json" download>이 테마 다운받기</a>
+<a class="btn main wide" id="get" href="three_gardens_lemon_day.json" download>이 테마 다운받기</a>
 <a class="btn wide" href="three_gardens_all.zip" download>전체 테마 다운받기 (zip)</a>
 <p>적용: User Settings → UI Theme 옆 가져오기 → 목록에서 선택<br><small>미리보기는 재현한 화면이라 실제와 조금 다를 수 있어요.</small></p></section>
 </main>
@@ -118,7 +118,7 @@ const archiveData=[
 const $=s=>document.querySelector(s);
 for(const c of ['extension','theme'])$('#list-'+c).innerHTML=archiveData.filter(d=>d.category===c).map(d=>
   `<a class="card" href="${d.page?'#'+d.page:d.link}"><article>${d.thumbs?`<div class="thumbs">${d.thumbs.map(t=>`<img src="${t}" alt="">`).join('')}</div>`:''}<h3>${d.title}</h3><p>${d.desc}</p><dl class="meta">${Object.entries(d.meta).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl></article></a>`).join('');
-const files={lemon:['lemon_grove_light','lemon_grove_dark'],olive:['olive_grove_light_norim','olive_grove_dark_norim'],pomegranate:['pomegranate_garden_light_norim','pomegranate_garden_dark_norim']};
+const files={lemon:['three_gardens_lemon_day','three_gardens_lemon_night'],olive:['three_gardens_olive_day','three_gardens_olive_night'],pomegranate:['three_gardens_pomegranate_day','three_gardens_pomegranate_night']};
 const s={garden:'lemon',mode:'light',device:''};
 const colors={lemon:[['#FFFBEA','#332E18','#6F5409'],['#272416','#EEEADA','#EBCB62']],olive:[['#F8F5E9','#2B2A1C','#4F5A24'],['#2A2C19','#ECE8DC','#C9D686']],pomegranate:[['#FBF4EE','#3B1D27','#8A2742'],['#27161B','#ECD8DF','#E4A1B3']]};
 const ko={lemon:'레몬',olive:'올리브',pomegranate:'석류'};
