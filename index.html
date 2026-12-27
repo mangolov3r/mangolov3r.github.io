@@ -48,65 +48,86 @@ dialog::backdrop{background:#3a2a24cc}
 #toast.on{opacity:1}
 footer{text-align:center;padding:20px;font-size:.85rem}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+nav{justify-content:flex-start;padding:6px 12px}
+nav button{font-size:1.4rem;padding:2px 12px;border:0}
+#menu{margin:0;height:100%;max-height:100%;width:240px;text-align:left;border-width:0 6px 0 0}
+#menu a{display:block;padding:12px 8px;color:var(--wine);text-decoration:none;border-bottom:1px solid var(--gold)}
+#menu a[aria-current]{font-weight:700;background:var(--linen)}
+main{max-width:520px}[hidden]{display:none!important}
+.grid{grid-template-columns:1fr}a.card{color:inherit;text-decoration:none}
+.center{justify-content:center;margin:8px 0}
+#shot{display:block;max-width:100%;max-height:68vh;margin:14px auto;border:6px double var(--gold)}
+.wide{display:block;text-align:center;margin-top:10px;padding:10px}
+button[aria-pressed=true]{background:var(--wine);color:var(--ivory)}
+.doc{background:var(--ivory);border:1px solid var(--gold);padding:4px 20px 16px}
+.doc h3{margin-top:18px;color:var(--wine)}.doc code{overflow-wrap:anywhere}
+.thumbs{display:flex;gap:6px}.thumbs img{width:33%;min-width:0}
 </style>
 </head>
 <body>
-<header><h1>🥀 SillyTavern Archive</h1><p>정성껏 모아 둔 확장, 테마, 그림을 담은 작은 스크랩북</p></header>
-<nav aria-label="카테고리"></nav>
-<main></main>
-<footer>마음에 드는 것을 골라 가세요 ♡</footer>
-<dialog id="big"><img alt=""><p></p><form method="dialog"><button>닫기</button></form></dialog>
-<dialog id="guide"><h2>적용 가이드</h2><ol><li>테마 파일(.json)을 내려받아요.</li><li>SillyTavern의 User Settings를 열어요.</li><li>UI Theme 옆의 가져오기 버튼으로 파일을 선택해요.</li><li>테마 목록에서 새 테마를 골라요.</li></ol><form method="dialog"><button>닫기</button></form></dialog>
+<header><h1>🥀 SillyTavern Archive</h1><p>확장과 테마를 담은 작은 스크랩북</p></header>
+<nav><button id="open" aria-label="메뉴 열기">☰</button></nav>
+<dialog id="menu"><form method="dialog"><button aria-label="메뉴 닫기">×</button></form>
+<a href="#all">전체</a><a href="#extension">확장</a><a href="#theme">테마</a><a href="#image">이미지</a></dialog>
+<main>
+<section data-in="all extension"><h2>확장</h2><div class="grid" id="list-extension"></div></section>
+<section data-in="all theme"><h2>테마</h2><div class="grid" id="list-theme"></div></section>
+<section data-in="image"><h2>이미지</h2><p style="text-align:center">아직 올라온 이미지가 없어요.</p></section>
+<section data-in="asmr"><h2>🔊 ASMR</h2><div class="doc">
+<p>SillyTavern에서 타자를 치거나 버튼·아이콘을 누를 때 소리나 진동을 내는 확장이에요.</p>
+<h3>설치</h3><ol><li>아래 주소를 복사해요.</li><li>SillyTavern 상단의 Extensions(블록 모양) 메뉴를 열어요.</li><li><b>Install extension</b>을 눌러요.</li><li>주소를 붙여넣고 설치해요.</li><li>화면을 새로고침해요.</li></ol>
+<p><code>https://github.com/mangolov3r/st_asmr</code></p>
+<button class="main wide" id="copy" style="width:100%">Git URL 복사</button>
+<h3>설정 여는 법</h3><p>Extensions 메뉴에서 <b>🔊ASMR</b> 항목을 펼쳐요. 입력창에 <code>/sb-settings</code>를 쳐도 돼요.</p>
+<h3>설정 항목</h3><ul><li>동작 모드: ASMR 사운드 / 진동 모드 / 무음</li><li>음색: 조약돌, 우드, 물, 연필, 꿀, 얼음</li><li>볼륨 조절</li><li>타자 소리·진동, 버튼 소리·진동을 따로 켜고 끄기</li><li>타건 테스트, 클릭 테스트</li></ul>
+<h3>명령어</h3><ul><li><code>/sb-mode asmr</code> (vibrate, silent)</li><li><code>/sb-play key</code> 또는 <code>tap</code></li></ul>
+<h3>업데이트</h3><p>설정 아래의 <b>업데이트 확인</b>을 눌러요.</p>
+<h3>안 될 때</h3><ul><li>소리가 안 나면 기기 음량, 동작 모드, 볼륨을 확인해요.</li><li>아이폰·아이패드 브라우저는 진동 기능을 지원하지 않아요.</li></ul>
+<p><a href="https://github.com/mangolov3r/st_asmr" target="_blank" rel="noopener">GitHub에서 보기</a></p></div></section>
+<section data-in="gardens"><h2>세 개의 정원</h2>
+<div class="row center" id="garden"><button data-v="lemon" aria-pressed="true">레몬</button><button data-v="olive" aria-pressed="false">올리브</button><button data-v="pomegranate" aria-pressed="false">석류</button></div>
+<div class="row center" id="mode"><button data-v="light" aria-pressed="true">낮</button><button data-v="dark" aria-pressed="false">밤</button></div>
+<img id="shot" src="lemon-light.jpg" alt="테마 미리보기">
+<a class="btn main wide" id="get" href="lemon_grove_light.json" download>이 테마 다운받기</a>
+<a class="btn wide" href="three_gardens_all.zip" download>전체 테마 다운받기 (zip)</a>
+<p>적용: User Settings → UI Theme 옆 가져오기 → 목록에서 선택<br><small>미리보기는 재현한 화면이라 실제와 조금 다를 수 있어요.</small></p></section>
+</main>
 <div id="toast" role="status"></div>
 <script>
-/* ========= 여기만 고치면 돼요 =========
- category: "extension" | "theme" | "image"
- thumb / src: 같은 저장소의 이미지 파일 이름. 비우거나 파일이 없으면 장식 그림이 나와요. */
-const archiveData = [
- {category:"extension", title:"🔊 ASMR", desc:"타자와 클릭에 소리나 진동을 더해요.", tags:["v1.1.0","사운드"], git:"https://github.com/mangolov3r/st_asmr"},
- {category:"extension", title:"샘플 확장", desc:"새 확장 설명을 여기에 적어요.", tags:["v0.1.0","샘플"], git:"https://github.com/username/repo"},
- {category:"theme", title:"Lemon Grove", desc:"햇살 같은 레몬 정원.", thumb:"lemon-light.jpg", files:[["낮","lemon_grove_light.json"],["밤","lemon_grove_dark.json"]]},
- {category:"theme", title:"Olive Grove", desc:"차분한 올리브 정원.", thumb:"olive-light.jpg", files:[["낮","olive_grove_light_norim.json"],["밤","olive_grove_dark_norim.json"]]},
- {category:"theme", title:"Pomegranate Garden", desc:"짙은 석류빛 정원.", thumb:"pomegranate-light.jpg", files:[["낮","pomegranate_garden_light_norim.json"],["밤","pomegranate_garden_dark_norim.json"]]},
- {category:"image", title:"장미 편지", src:"", ratio:[600,800]},
- {category:"image", title:"진주 리본", src:"", ratio:[800,600]},
- {category:"image", title:"체리 초대장", src:"", ratio:[700,700]},
+/* 목록 카드는 여기서 추가·수정해요.
+   page: 눌렀을 때 열 화면 이름 (새 상세 화면은 section data-in="이름"으로 추가하고 route()의 목록에도 넣기)
+   link: 상세 화면 없이 바로 열 주소. thumbs: 미리보기 이미지 파일 */
+const archiveData=[
+  {category:'extension',page:'asmr',title:'🔊 ASMR',desc:'타자와 클릭에 소리나 진동을 더해요. 눌러서 설치법 보기'},
+  {category:'theme',page:'gardens',title:'세 개의 정원',desc:'레몬·올리브·석류, 낮과 밤 6종',thumbs:['lemon-light.jpg','olive-dark.jpg','pomegranate-light.jpg']},
 ];
-/* ===================================== */
-
-const names={all:"전체",extension:"확장",theme:"테마",image:"이미지"};
 const $=s=>document.querySelector(s);
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-function art(title,[w,h]=[400,500]){
-  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><defs><radialGradient id="g"><stop stop-color="#FBF6EE"/><stop offset="1" stop-color="#D9AFA9"/></radialGradient></defs><rect width="100%" height="100%" fill="url(#g)"/><rect x="20" y="20" width="${w-40}" height="${h-40}" fill="none" stroke="#7B111E" stroke-dasharray="1 9" stroke-width="5" stroke-linecap="round"/><text x="50%" y="48%" font-size="${w/5}" text-anchor="middle" fill="#7B111E">❦</text><text x="50%" y="62%" font-size="${w/16}" text-anchor="middle" font-family="serif" fill="#3A2A24">${esc(title)}</text></svg>`;
-  return "data:image/svg+xml,"+encodeURIComponent(svg);
-}
-const img=(d,file)=>`<img src="${esc(file||art(d.title,d.ratio))}" data-fallback="${art(d.title,d.ratio)}" alt="${esc(d.title)}" loading="lazy">`;
-const card={
- extension:d=>`<article><h3>${esc(d.title)}</h3><div class="tags">${d.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div><p>${esc(d.desc)}</p><button class="main" data-copy="${esc(d.git)}">Git URL 복사</button></article>`,
- theme:d=>`<article><div class="frame">${img(d,d.thumb)}</div><h3>${esc(d.title)}</h3><p>${esc(d.desc)}</p><div class="row">${d.files.map(([n,f])=>`<a class="btn main" href="${esc(f)}" download>${esc(n)} 다운로드</a>`).join("")}<button data-guide>적용 가이드</button></div></article>`,
- image:d=>`<button data-zoom aria-label="${esc(d.title)} 크게 보기">${img(d,d.src)}${esc(d.title)}</button>`
+for(const c of ['extension','theme'])$('#list-'+c).innerHTML=archiveData.filter(d=>d.category===c).map(d=>
+  `<a class="card" href="${d.page?'#'+d.page:d.link}"><article>${d.thumbs?`<div class="thumbs">${d.thumbs.map(t=>`<img src="${t}" alt="">`).join('')}</div>`:''}<h3>${d.title}</h3><p>${d.desc}</p></article></a>`).join('');
+const files={lemon:['lemon_grove_light','lemon_grove_dark'],olive:['olive_grove_light_norim','olive_grove_dark_norim'],pomegranate:['pomegranate_garden_light_norim','pomegranate_garden_dark_norim']};
+const s={garden:'lemon',mode:'light'};
+for(const g of ['garden','mode'])$('#'+g).onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  s[g]=b.dataset.v;
+  for(const x of $('#'+g).children)x.setAttribute('aria-pressed',x===b);
+  $('#shot').src=s.garden+'-'+s.mode+'.jpg';
+  $('#get').href=files[s.garden][s.mode==='light'?0:1]+'.json';
 };
-function render(filter){
-  $("main").innerHTML=["extension","theme","image"].filter(c=>filter==="all"||filter===c).map(c=>{
-    const items=archiveData.filter(d=>d.category===c);
-    return `<section><h2>${names[c]}</h2><div class="${c==="image"?"gallery":"grid"}">${items.map(card[c]).join("")||"<p>아직 비어 있어요.</p>"}</div></section>`;
-  }).join("");
-  for(const b of $("nav").children)b.setAttribute("aria-pressed",b.dataset.f===filter);
+$('#open').onclick=()=>$('#menu').showModal();
+$('#menu').onclick=e=>{if(e.target===$('#menu')||e.target.closest('a'))$('#menu').close()};
+$('#copy').onclick=async()=>{
+  const url='https://github.com/mangolov3r/st_asmr';
+  try{await navigator.clipboard.writeText(url)}catch{prompt('아래 주소를 복사해 주세요',url);return}
+  $('#toast').textContent='복사되었습니다!';$('#toast').classList.add('on');
+  setTimeout(()=>$('#toast').classList.remove('on'),2200);
+};
+function route(){
+  const h=location.hash.slice(1),v=['extension','theme','image','asmr','gardens'].includes(h)?h:'all';
+  for(const x of document.querySelectorAll('main section'))x.hidden=!x.dataset.in.split(' ').includes(v);
+  for(const a of document.querySelectorAll('#menu a'))a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
+  scrollTo(0,0);
 }
-$("nav").innerHTML=Object.entries(names).map(([k,v])=>`<button data-f="${k}">${v}</button>`).join("");
-document.addEventListener("error",e=>{const i=e.target;if(i.dataset?.fallback&&i.src!==i.dataset.fallback)i.src=i.dataset.fallback},true);
-let timer;
-function toast(msg){$("#toast").textContent=msg;$("#toast").classList.add("on");clearTimeout(timer);timer=setTimeout(()=>$("#toast").classList.remove("on"),2200)}
-document.addEventListener("click",async e=>{
-  const b=e.target.closest("button");
-  if(!b){if(e.target.tagName==="DIALOG")e.target.close();return}
-  if(b.dataset.f){render(b.dataset.f);if(scrollY>$("nav").offsetTop)scrollTo({top:$("nav").offsetTop,behavior:"smooth"})}
-  if(b.dataset.copy){try{await navigator.clipboard.writeText(b.dataset.copy);toast("복사되었습니다!")}catch{prompt("아래 주소를 복사해 주세요",b.dataset.copy)}}
-  if("guide" in b.dataset)$("#guide").showModal();
-  if("zoom" in b.dataset){const i=b.querySelector("img");$("#big img").src=i.src;$("#big img").alt=i.alt;$("#big p").textContent=i.alt;$("#big").showModal()}
-});
-render("all");
+addEventListener('hashchange',route);route();
 </script>
 </body>
 </html>
