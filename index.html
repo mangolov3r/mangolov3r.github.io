@@ -6,64 +6,42 @@
 <title>세 개의 정원 | SillyTavern 테마</title>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f4e9b4;--ink:#332e18;--accent:#6f5409;--on:#fffbea}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:'Gowun Batang',serif;line-height:1.8;transition:background .4s,color .4s}
-main{max-width:920px;margin:auto;padding:48px 20px;display:grid;gap:32px;grid-template-columns:1fr 340px;align-items:start}
-h1{font-size:clamp(2.2rem,8vw,3.6rem);margin:0;line-height:1.25}
-h2{font-size:1.25rem;margin:36px 0 4px}
-.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-button,.get{font:inherit;cursor:pointer;border:1px solid var(--accent);background:none;color:inherit;border-radius:99px;padding:8px 18px}
-button[aria-pressed=true],.get{background:var(--accent);color:var(--on)}
-.get{display:inline-block;text-decoration:none;margin-top:24px;font-weight:700}
-:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-figure{margin:0;text-align:center;font-size:.85rem}
-img{width:100%;border-radius:170px 170px 18px 18px;border:1px solid var(--accent);outline:1px solid var(--accent);outline-offset:6px}
-@media(max-width:700px){main{grid-template-columns:1fr}figure{max-width:340px;margin:8px auto}}
+body{margin:0;background:#faf8f2;color:#2b2a24;font-family:'Gowun Batang',serif;line-height:1.7}
+main{max-width:1080px;margin:auto;padding:32px 16px;text-align:center}
+h1{margin:0;font-size:2rem}h2{margin:0 0 8px;font-size:1.2rem;color:var(--c)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:36px 24px;margin:28px 0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}figure{margin:0}
+img{display:block;width:100%;height:auto}
+.get{display:block;margin-top:8px;padding:8px 0;border:1px solid var(--c);border-radius:8px;color:var(--c);text-decoration:none;font-size:.9rem}
+.get:hover,.get:focus-visible{background:var(--c);color:#fff}
+.lemon{--c:#6f5409}.olive{--c:#4f5a24}.pomegranate{--c:#8a2742}
+footer{font-size:.85rem}
+nav{position:sticky;top:0;display:flex;justify-content:center;gap:8px;padding:10px;background:#faf8f2;border-bottom:1px solid #ddd6c2}
+nav a{padding:6px 22px;border-radius:99px;color:inherit;text-decoration:none}
+nav a[aria-current]{background:#2b2a24;color:#fff}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
+<nav aria-label="메뉴"><a href="#extensions">확장</a><a href="#themes">테마</a><a href="#images">이미지</a></nav>
 <main>
-<section>
 <h1>세 개의 정원</h1>
-<p>레몬, 올리브, 석류가 열리는 SillyTavern 테마. 낮의 정원과 밤의 정원 중에서 골라 가세요.</p>
-<div class="row" id="garden">
-<button data-v="lemon" aria-pressed="true">레몬</button><button data-v="olive" aria-pressed="false">올리브</button><button data-v="pomegranate" aria-pressed="false">석류</button>
+<div id="themes" class="tab">
+<p>SillyTavern 테마 6종. 그림을 누르면 크게 볼 수 있어요.</p>
+<div class="grid"><section class="lemon"><h2>레몬</h2><div class="pair"><figure><a href="lemon-light.jpg"><img src="lemon-light.jpg" alt="레몬 낮 테마 미리보기"></a><a class="get" download href="lemon_grove_light.json">낮 테마 받기</a></figure><figure><a href="lemon-dark.jpg"><img src="lemon-dark.jpg" alt="레몬 밤 테마 미리보기"></a><a class="get" download href="lemon_grove_dark.json">밤 테마 받기</a></figure></div></section><section class="olive"><h2>올리브</h2><div class="pair"><figure><a href="olive-light.jpg"><img src="olive-light.jpg" alt="올리브 낮 테마 미리보기"></a><a class="get" download href="olive_grove_light_norim.json">낮 테마 받기</a></figure><figure><a href="olive-dark.jpg"><img src="olive-dark.jpg" alt="올리브 밤 테마 미리보기"></a><a class="get" download href="olive_grove_dark_norim.json">밤 테마 받기</a></figure></div></section><section class="pomegranate"><h2>석류</h2><div class="pair"><figure><a href="pomegranate-light.jpg"><img src="pomegranate-light.jpg" alt="석류 낮 테마 미리보기"></a><a class="get" download href="pomegranate_garden_light_norim.json">낮 테마 받기</a></figure><figure><a href="pomegranate-dark.jpg"><img src="pomegranate-dark.jpg" alt="석류 밤 테마 미리보기"></a><a class="get" download href="pomegranate_garden_dark_norim.json">밤 테마 받기</a></figure></div></section></div>
+<footer><p>적용: 파일 받기 → User Settings → UI Theme 옆 가져오기 → 목록에서 선택<br>미리보기는 재현한 화면이라 실제와 조금 다를 수 있어요.</p></footer>
 </div>
-<div class="row" id="mode">
-<button data-v="light" aria-pressed="true">낮</button><button data-v="dark" aria-pressed="false">밤</button>
-</div>
-<a class="get" id="get" download href="lemon_grove_light.json">이 테마 내려받기</a>
-<h2>적용하는 법</h2>
-<ol>
-<li>테마 파일을 내려받아요.</li>
-<li>SillyTavern에서 User Settings를 열어요.</li>
-<li>UI Theme 옆의 가져오기 버튼으로 파일을 선택해요.</li>
-<li>목록에서 새 테마를 고르면 끝이에요.</li>
-</ol>
-</section>
-<figure>
-<img id="shot" src="lemon-light.jpg" alt="레몬 낮 테마 미리보기">
-<figcaption>미리보기용으로 재현한 화면이라 실제와 조금 다를 수 있어요.</figcaption>
-</figure>
+<div id="extensions" class="tab" hidden><p>아직 올라온 확장이 없어요. 곧 채워 둘게요.</p></div>
+<div id="images" class="tab" hidden><p>테마에 쓰인 배경 그림이에요.</p><div class="grid"><section class="lemon"><h2>레몬</h2><div class="pair"><figure><img src="lemon-bg-light.jpg" alt="레몬 낮 배경"><a class="get" download href="lemon-bg-light.jpg">낮 배경 받기</a></figure><figure><img src="lemon-bg-dark.jpg" alt="레몬 밤 배경"><a class="get" download href="lemon-bg-dark.jpg">밤 배경 받기</a></figure></div></section><section class="olive"><h2>올리브</h2><div class="pair"><figure><img src="olive-bg-light.jpg" alt="올리브 낮 배경"><a class="get" download href="olive-bg-light.jpg">낮 배경 받기</a></figure><figure><img src="olive-bg-dark.jpg" alt="올리브 밤 배경"><a class="get" download href="olive-bg-dark.jpg">밤 배경 받기</a></figure></div></section><section class="pomegranate"><h2>석류</h2><div class="pair"><figure><img src="pomegranate-bg-light.jpg" alt="석류 낮 배경"><a class="get" download href="pomegranate-bg-light.jpg">낮 배경 받기</a></figure><figure><img src="pomegranate-bg-dark.jpg" alt="석류 밤 배경"><a class="get" download href="pomegranate-bg-dark.jpg">밤 배경 받기</a></figure></div></section></div></div>
 </main>
 <script>
-const T={
-lemon:{name:'레몬',light:['lemon_grove_light','#f4e9b4','#332e18','#6f5409','#fffbea'],dark:['lemon_grove_dark','#221f12','#eeeada','#ebcb62','#272416']},
-olive:{name:'올리브',light:['olive_grove_light_norim','#e4e5cf','#2b2a1c','#4f5a24','#f8f5e9'],dark:['olive_grove_dark_norim','#202313','#ece8dc','#c9d686','#2a2c19']},
-pomegranate:{name:'석류',light:['pomegranate_garden_light_norim','#f3e3e1','#3b1d27','#8a2742','#fbf4ee'],dark:['pomegranate_garden_dark_norim','#221117','#ecd8df','#e4a1b3','#27161b']}};
-const s={garden:'lemon',mode:'light'};
-for(const g of ['garden','mode'])document.getElementById(g).onclick=e=>{
-  const b=e.target.closest('button');if(!b)return;
-  s[g]=b.dataset.v;
-  for(const x of b.parentNode.children)x.setAttribute('aria-pressed',x===b);
-  const [file,...c]=T[s.garden][s.mode];
-  ['bg','ink','accent','on'].forEach((k,i)=>document.documentElement.style.setProperty('--'+k,c[i]));
-  document.getElementById('get').href=file+'.json';
-  const img=document.getElementById('shot');
-  img.src=s.garden+'-'+s.mode+'.jpg';
-  img.alt=T[s.garden].name+(s.mode==='light'?' 낮':' 밤')+' 테마 미리보기';
-};
+function show(){
+  const id=['extensions','images'].includes(location.hash.slice(1))?location.hash.slice(1):'themes';
+  for(const t of document.querySelectorAll('.tab'))t.hidden=t.id!==id;
+  for(const a of document.querySelectorAll('nav a'))a.hash==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
+  scrollTo(0,0);
+}
+addEventListener('hashchange',show);show();
 </script>
 </body>
 </html>
