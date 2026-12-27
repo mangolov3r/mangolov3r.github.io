@@ -3,77 +3,110 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>세 개의 정원</title>
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<title>SillyTavern Archive</title>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Playfair+Display:ital,wght@1,500;1,700&display=swap" rel="stylesheet">
 <style>
-:root{--c:#6f5409}
-body{margin:0;background:#faf8f2;color:#2b2a24;font-family:'Gowun Batang',serif;line-height:1.7;text-align:center}
-[hidden]{display:none!important}
-header{display:flex;align-items:center;padding:8px 12px;border-bottom:1px solid #ddd6c2}
-#open,#close{font-size:1.5rem;background:none;border:0;color:inherit;cursor:pointer;padding:4px 10px}
-dialog{margin:0;height:100%;max-height:100%;width:240px;border:0;padding:16px;background:#faf8f2;color:inherit;text-align:left}
-dialog::backdrop{background:#0007}
-dialog a{display:block;padding:12px;color:inherit;text-decoration:none;border-bottom:1px solid #ddd6c2}
-main{max-width:460px;margin:auto;padding:20px 16px 40px}
-h1{margin:0 0 12px;font-size:1.7rem}
-.row{display:flex;justify-content:center;gap:8px;margin:8px 0}
-.row button,.btn{font:inherit;cursor:pointer;padding:8px 18px;border:1px solid var(--c);border-radius:8px;background:none;color:var(--c);text-decoration:none}
-button[aria-pressed=true],.btn.main{background:var(--c);color:#fff}
-#shot{display:block;margin:14px auto;max-width:100%;max-height:68vh}
-.row .btn{flex:1}
-.item{display:block;color:inherit;text-decoration:none;border:1px solid #ddd6c2;border-radius:12px;padding:12px}
-.thumbs{display:flex;gap:6px}.thumbs img{width:33%;min-width:0}
-small{display:block;margin-top:12px}
+:root{--linen:#F4E9DA;--ivory:#FBF6EE;--wine:#7B111E;--rose:#A31D2D;--gold:#D4C3AD;--ink:#3A2A24}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font-family:'Gowun Batang',serif;line-height:1.7;
+ background:var(--linen) repeating-linear-gradient(0deg,#ffffff38 0 1px,transparent 1px 4px);}
+body::before{content:'';display:block;height:18px;background:radial-gradient(circle at 12px 0,var(--ivory) 11px,var(--gold) 12px,transparent 13px) 0 0/24px 18px}
+header{text-align:center;padding:30px 16px 18px}
+h1,h2{font-family:'Playfair Display','Gowun Batang',serif;font-style:italic;color:var(--wine);margin:0}
+h1{font-size:clamp(2rem,8vw,3.4rem)}
+header p{margin:6px 0 0}
+nav{position:sticky;top:0;z-index:5;display:flex;justify-content:center;gap:6px;padding:10px;background:#F4E9DAf2;border-block:1px solid var(--gold)}
+button,.btn{font:inherit;font-size:.9rem;cursor:pointer;border-radius:99px;border:1px solid var(--wine);background:none;color:var(--wine);padding:6px 16px;text-decoration:none;transition:.25s}
+.btn:hover,button:hover{border-color:var(--rose);color:var(--rose)}
+.main,nav button[aria-pressed=true]{background:var(--wine);color:var(--ivory)}
+.main:hover,nav button[aria-pressed=true]:hover{background:var(--rose);color:var(--ivory)}
+nav button{border-color:transparent}
+:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+main{max-width:1040px;margin:auto;padding:20px 18px 60px}
+section{margin-top:28px;animation:in .45s}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+h2{text-align:center;font-size:1.6rem;margin-bottom:20px}
+h2::before,h2::after{content:' ❦ ';color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:26px}
+article{background:var(--ivory);border:1px solid var(--gold);outline:1px solid var(--gold);outline-offset:-7px;padding:20px;display:flex;flex-direction:column;gap:10px;transition:.3s}
+article:hover{transform:translateY(-5px);border-color:var(--wine);outline-color:var(--wine);box-shadow:0 10px 24px #7b111e22}
+h3{margin:0;font-size:1.1rem}article p{margin:0;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:6px;font-size:.8rem;color:var(--rose)}
+.tags span{border:1px solid var(--gold);border-radius:99px;padding:0 10px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.frame{border:6px double var(--gold);border-radius:160px 160px 6px 6px;overflow:hidden;aspect-ratio:4/5;background:var(--linen)}
+.frame img{width:100%;height:100%;object-fit:contain;display:block}
+.gallery{columns:3 220px;column-gap:18px}
+.gallery button{display:block;width:100%;margin:0 0 18px;padding:8px;border-radius:0;border-color:var(--gold);background:var(--ivory);break-inside:avoid}
+.gallery button:hover{border-color:var(--wine);transform:translateY(-4px)}
+.gallery img{width:100%;display:block}
+dialog{border:6px double var(--gold);background:var(--ivory);color:var(--ink);padding:18px;max-width:94vw;max-height:92vh;text-align:center}
+dialog::backdrop{background:#3a2a24cc}
+#big img{display:block;max-width:100%;max-height:70vh;margin:0 auto 10px}
+#guide{width:420px;text-align:left}
+#toast{position:fixed;left:50%;bottom:24px;translate:-50% 0;background:var(--wine);color:var(--ivory);padding:10px 24px;border-radius:99px;opacity:0;pointer-events:none;transition:.3s;z-index:9;width:max-content;max-width:90vw}
+#toast.on{opacity:1}
+footer{text-align:center;padding:20px;font-size:.85rem}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header><button id="open" aria-label="메뉴 열기">☰</button></header>
-<dialog id="menu" aria-label="메뉴">
-<button id="close" aria-label="메뉴 닫기">×</button>
-<a href="#extensions">확장</a><a href="#themes">테마</a><a href="#images">이미지</a>
-</dialog>
-<main>
-<section id="themes">
-<h1>테마</h1>
-<a class="item" href="#gardens">
-<span class="thumbs"><img src="lemon-light.jpg" alt=""><img src="olive-dark.jpg" alt=""><img src="pomegranate-light.jpg" alt=""></span>
-<b>세 개의 정원</b><br>SillyTavern 테마 6종
-</a>
-</section>
-<section id="gardens" hidden>
-<h1>세 개의 정원</h1>
-<div class="row" id="garden"><button data-v="lemon" aria-pressed="true">레몬</button><button data-v="olive" aria-pressed="false">올리브</button><button data-v="pomegranate" aria-pressed="false">석류</button></div>
-<div class="row" id="mode"><button data-v="light" aria-pressed="true">낮</button><button data-v="dark" aria-pressed="false">밤</button></div>
-<img id="shot" src="lemon-light.jpg" alt="레몬 낮 테마 미리보기">
-<div class="row"><a class="btn" download href="three_gardens_all.zip">전체 다운받기</a><a class="btn main" id="get" download href="lemon_grove_light.json">이 테마 다운받기</a></div>
-<small>미리보기는 재현한 화면이라 실제와 조금 다를 수 있어요.<br>적용: User Settings → UI Theme 옆 가져오기</small>
-</section>
-<section id="extensions" hidden><h1>확장</h1><p>아직 올라온 확장이 없어요.</p></section>
-<section id="images" hidden><h1>이미지</h1><p>아직 올라온 이미지가 없어요.</p></section>
-</main>
+<header><h1>🥀 SillyTavern Archive</h1><p>정성껏 모아 둔 확장, 테마, 그림을 담은 작은 스크랩북</p></header>
+<nav aria-label="카테고리"></nav>
+<main></main>
+<footer>마음에 드는 것을 골라 가세요 ♡</footer>
+<dialog id="big"><img alt=""><p></p><form method="dialog"><button>닫기</button></form></dialog>
+<dialog id="guide"><h2>적용 가이드</h2><ol><li>테마 파일(.json)을 내려받아요.</li><li>SillyTavern의 User Settings를 열어요.</li><li>UI Theme 옆의 가져오기 버튼으로 파일을 선택해요.</li><li>테마 목록에서 새 테마를 골라요.</li></ol><form method="dialog"><button>닫기</button></form></dialog>
+<div id="toast" role="status"></div>
 <script>
-const $=id=>document.getElementById(id);
-const T={lemon:['레몬','#6f5409','lemon_grove_light','lemon_grove_dark'],olive:['올리브','#4f5a24','olive_grove_light_norim','olive_grove_dark_norim'],pomegranate:['석류','#8a2742','pomegranate_garden_light_norim','pomegranate_garden_dark_norim']};
-const s={garden:'lemon',mode:'light'};
-for(const g of ['garden','mode'])$(g).onclick=e=>{
-  const b=e.target.closest('button');if(!b)return;
-  s[g]=b.dataset.v;
-  for(const x of $(g).children)x.setAttribute('aria-pressed',x===b);
-  const [name,color,light,dark]=T[s.garden],day=s.mode==='light';
-  document.documentElement.style.setProperty('--c',color);
-  $('shot').src=s.garden+'-'+s.mode+'.jpg';
-  $('shot').alt=name+(day?' 낮':' 밤')+' 테마 미리보기';
-  $('get').href=(day?light:dark)+'.json';
-};
-$('open').onclick=()=>$('menu').showModal();
-$('close').onclick=()=>$('menu').close();
-$('menu').onclick=e=>{if(e.target===$('menu')||e.target.closest('a'))$('menu').close()};
-function route(){
-  const h=location.hash.slice(1),id=['gardens','extensions','images'].includes(h)?h:'themes';
-  for(const x of document.querySelectorAll('main section'))x.hidden=x.id!==id;
-  scrollTo(0,0);
+/* ========= 여기만 고치면 돼요 =========
+ category: "extension" | "theme" | "image"
+ thumb / src: 같은 저장소의 이미지 파일 이름. 비우거나 파일이 없으면 장식 그림이 나와요. */
+const archiveData = [
+ {category:"extension", title:"🔊 ASMR", desc:"타자와 클릭에 소리나 진동을 더해요.", tags:["v1.1.0","사운드"], git:"https://github.com/mangolov3r/st_asmr"},
+ {category:"extension", title:"샘플 확장", desc:"새 확장 설명을 여기에 적어요.", tags:["v0.1.0","샘플"], git:"https://github.com/username/repo"},
+ {category:"theme", title:"Lemon Grove", desc:"햇살 같은 레몬 정원.", thumb:"lemon-light.jpg", files:[["낮","lemon_grove_light.json"],["밤","lemon_grove_dark.json"]]},
+ {category:"theme", title:"Olive Grove", desc:"차분한 올리브 정원.", thumb:"olive-light.jpg", files:[["낮","olive_grove_light_norim.json"],["밤","olive_grove_dark_norim.json"]]},
+ {category:"theme", title:"Pomegranate Garden", desc:"짙은 석류빛 정원.", thumb:"pomegranate-light.jpg", files:[["낮","pomegranate_garden_light_norim.json"],["밤","pomegranate_garden_dark_norim.json"]]},
+ {category:"image", title:"장미 편지", src:"", ratio:[600,800]},
+ {category:"image", title:"진주 리본", src:"", ratio:[800,600]},
+ {category:"image", title:"체리 초대장", src:"", ratio:[700,700]},
+];
+/* ===================================== */
+
+const names={all:"전체",extension:"확장",theme:"테마",image:"이미지"};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function art(title,[w,h]=[400,500]){
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><defs><radialGradient id="g"><stop stop-color="#FBF6EE"/><stop offset="1" stop-color="#D9AFA9"/></radialGradient></defs><rect width="100%" height="100%" fill="url(#g)"/><rect x="20" y="20" width="${w-40}" height="${h-40}" fill="none" stroke="#7B111E" stroke-dasharray="1 9" stroke-width="5" stroke-linecap="round"/><text x="50%" y="48%" font-size="${w/5}" text-anchor="middle" fill="#7B111E">❦</text><text x="50%" y="62%" font-size="${w/16}" text-anchor="middle" font-family="serif" fill="#3A2A24">${esc(title)}</text></svg>`;
+  return "data:image/svg+xml,"+encodeURIComponent(svg);
 }
-addEventListener('hashchange',route);route();
+const img=(d,file)=>`<img src="${esc(file||art(d.title,d.ratio))}" data-fallback="${art(d.title,d.ratio)}" alt="${esc(d.title)}" loading="lazy">`;
+const card={
+ extension:d=>`<article><h3>${esc(d.title)}</h3><div class="tags">${d.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div><p>${esc(d.desc)}</p><button class="main" data-copy="${esc(d.git)}">Git URL 복사</button></article>`,
+ theme:d=>`<article><div class="frame">${img(d,d.thumb)}</div><h3>${esc(d.title)}</h3><p>${esc(d.desc)}</p><div class="row">${d.files.map(([n,f])=>`<a class="btn main" href="${esc(f)}" download>${esc(n)} 다운로드</a>`).join("")}<button data-guide>적용 가이드</button></div></article>`,
+ image:d=>`<button data-zoom aria-label="${esc(d.title)} 크게 보기">${img(d,d.src)}${esc(d.title)}</button>`
+};
+function render(filter){
+  $("main").innerHTML=["extension","theme","image"].filter(c=>filter==="all"||filter===c).map(c=>{
+    const items=archiveData.filter(d=>d.category===c);
+    return `<section><h2>${names[c]}</h2><div class="${c==="image"?"gallery":"grid"}">${items.map(card[c]).join("")||"<p>아직 비어 있어요.</p>"}</div></section>`;
+  }).join("");
+  for(const b of $("nav").children)b.setAttribute("aria-pressed",b.dataset.f===filter);
+}
+$("nav").innerHTML=Object.entries(names).map(([k,v])=>`<button data-f="${k}">${v}</button>`).join("");
+document.addEventListener("error",e=>{const i=e.target;if(i.dataset?.fallback&&i.src!==i.dataset.fallback)i.src=i.dataset.fallback},true);
+let timer;
+function toast(msg){$("#toast").textContent=msg;$("#toast").classList.add("on");clearTimeout(timer);timer=setTimeout(()=>$("#toast").classList.remove("on"),2200)}
+document.addEventListener("click",async e=>{
+  const b=e.target.closest("button");
+  if(!b){if(e.target.tagName==="DIALOG")e.target.close();return}
+  if(b.dataset.f){render(b.dataset.f);if(scrollY>$("nav").offsetTop)scrollTo({top:$("nav").offsetTop,behavior:"smooth"})}
+  if(b.dataset.copy){try{await navigator.clipboard.writeText(b.dataset.copy);toast("복사되었습니다!")}catch{prompt("아래 주소를 복사해 주세요",b.dataset.copy)}}
+  if("guide" in b.dataset)$("#guide").showModal();
+  if("zoom" in b.dataset){const i=b.querySelector("img");$("#big img").src=i.src;$("#big img").alt=i.alt;$("#big p").textContent=i.alt;$("#big").showModal()}
+});
+render("all");
 </script>
 </body>
 </html>
