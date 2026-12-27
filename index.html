@@ -99,7 +99,7 @@ footer{padding:8px 16px 12px}
 <p><a href="https://github.com/mangolov3r/st_asmr" target="_blank" rel="noopener">GitHub에서 보기</a></p></div></section>
 <section data-in="gardens"><a class="crumb" href="#theme">‹ 테마 목록</a><h2>세 개의 정원 <small id="now">레몬 · 낮</small></h2>
 <div class="panel"><div class="ctl"><div class="seg" id="garden" role="group" aria-label="정원"><button data-v="lemon" aria-pressed="true">레몬</button><button data-v="olive" aria-pressed="false">올리브</button><button data-v="pomegranate" aria-pressed="false">석류</button></div></div><div class="ctl"><div class="seg" id="mode" role="group" aria-label="시간"><button data-v="light" aria-pressed="true">낮</button><button data-v="dark" aria-pressed="false">밤</button></div></div><div class="ctl"><div class="seg" id="device" role="group" aria-label="화면"><button data-v="" aria-pressed="true">모바일</button><button data-v="-pc" aria-pressed="false">PC</button></div></div></div>
-<a id="full" href="lemon-light.jpg" target="_blank"><img id="shot" src="lemon-light.jpg" alt="테마 미리보기 (눌러서 크게 보기)"></a>
+<a id="full" href="lemon-light.jpg?v=2" target="_blank"><img id="shot" src="lemon-light.jpg?v=2" alt="테마 미리보기 (눌러서 크게 보기)"></a>
 <div class="swatch" id="swatch"></div>
 <a class="btn main wide" id="get" href="three_gardens_lemon_day.json" download>이 테마 다운받기</a>
 <a class="btn wide" href="three_gardens_all.zip" download>전체 테마 다운받기 (zip)</a>
@@ -113,7 +113,7 @@ footer{padding:8px 16px 12px}
    link: 상세 화면 없이 바로 열 주소. thumbs: 미리보기 이미지 파일 */
 const archiveData=[
   {category:'extension',page:'asmr',title:'🔊 ASMR',meta:{'버전':'1.1.0','제작':'mangolov3r'},desc:'타자와 클릭에 소리나 진동을 더해요. 눌러서 설치법 보기'},
-  {category:'theme',page:'gardens',title:'세 개의 정원',meta:{'형식':'SillyTavern UI Theme (.json)','구성':'낮 3종 · 밤 3종'},desc:'레몬·올리브·석류, 낮과 밤 6종',thumbs:['lemon-light.jpg','olive-dark.jpg','pomegranate-light.jpg']},
+  {category:'theme',page:'gardens',title:'세 개의 정원',meta:{'형식':'SillyTavern UI Theme (.json)','구성':'낮 3종 · 밤 3종'},desc:'레몬·올리브·석류, 낮과 밤 6종',thumbs:['lemon-light.jpg?v=2','olive-dark.jpg?v=2','pomegranate-light.jpg?v=2']},
 ];
 const $=s=>document.querySelector(s);
 for(const c of ['extension','theme'])$('#list-'+c).innerHTML=archiveData.filter(d=>d.category===c).map(d=>
@@ -133,7 +133,7 @@ for(const g of ['garden','mode','device'])$('#'+g).onclick=e=>{
   s[g]=b.dataset.v;
   for(const x of $('#'+g).children)x.setAttribute('aria-pressed',x===b);
   info();
-  $('#shot').src=s.garden+'-'+s.mode+s.device+'.jpg';
+  $('#shot').src=s.garden+'-'+s.mode+s.device+'.jpg?v=2';
   $('#full').href=$('#shot').src;
   $('#get').href=files[s.garden][s.mode==='light'?0:1]+'.json';
 };
