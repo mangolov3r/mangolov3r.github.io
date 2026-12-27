@@ -5,75 +5,66 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SillyTavern Archive</title>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Playfair+Display:ital,wght@1,500;1,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet">
 <style>
-:root{--linen:#F4E9DA;--ivory:#FBF6EE;--wine:#7B111E;--rose:#A31D2D;--gold:#D4C3AD;--ink:#3A2A24}
+:root{--txt:#7A4A1E;--line:#EBB45A;--deep:#B86200;--bg:#FFFCF3;--tint:#FFF1CC}
 *{box-sizing:border-box}
-body{margin:0;color:var(--ink);font-family:'Gowun Batang',serif;line-height:1.7;
- background:var(--linen) repeating-linear-gradient(0deg,#ffffff38 0 1px,transparent 1px 4px);}
-body::before{content:'';display:block;height:18px;background:radial-gradient(circle at 12px 0,var(--ivory) 11px,var(--gold) 12px,transparent 13px) 0 0/24px 18px}
-header{text-align:center;padding:30px 16px 18px}
-h1,h2{font-family:'Playfair Display','Gowun Batang',serif;font-style:italic;color:var(--wine);margin:0}
-h1{font-size:clamp(2rem,8vw,3.4rem)}
-header p{margin:6px 0 0}
-nav{position:sticky;top:0;z-index:5;display:flex;justify-content:center;gap:6px;padding:10px;background:#F4E9DAf2;border-block:1px solid var(--gold)}
-button,.btn{font:inherit;font-size:.9rem;cursor:pointer;border-radius:99px;border:1px solid var(--wine);background:none;color:var(--wine);padding:6px 16px;text-decoration:none;transition:.25s}
-.btn:hover,button:hover{border-color:var(--rose);color:var(--rose)}
-.main,nav button[aria-pressed=true]{background:var(--wine);color:var(--ivory)}
-.main:hover,nav button[aria-pressed=true]:hover{background:var(--rose);color:var(--ivory)}
-nav button{border-color:transparent}
-:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
-main{max-width:1040px;margin:auto;padding:20px 18px 60px}
-section{margin-top:28px;animation:in .45s}
-@keyframes in{from{opacity:0;transform:translateY(8px)}}
-h2{text-align:center;font-size:1.6rem;margin-bottom:20px}
-h2::before,h2::after{content:' ❦ ';color:var(--gold)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:26px}
-article{background:var(--ivory);border:1px solid var(--gold);outline:1px solid var(--gold);outline-offset:-7px;padding:20px;display:flex;flex-direction:column;gap:10px;transition:.3s}
-article:hover{transform:translateY(-5px);border-color:var(--wine);outline-color:var(--wine);box-shadow:0 10px 24px #7b111e22}
-h3{margin:0;font-size:1.1rem}article p{margin:0;flex:1}
-.tags{display:flex;flex-wrap:wrap;gap:6px;font-size:.8rem;color:var(--rose)}
-.tags span{border:1px solid var(--gold);border-radius:99px;padding:0 10px}
-.row{display:flex;flex-wrap:wrap;gap:8px}
-.frame{border:6px double var(--gold);border-radius:160px 160px 6px 6px;overflow:hidden;aspect-ratio:4/5;background:var(--linen)}
-.frame img{width:100%;height:100%;object-fit:contain;display:block}
-.gallery{columns:3 220px;column-gap:18px}
-.gallery button{display:block;width:100%;margin:0 0 18px;padding:8px;border-radius:0;border-color:var(--gold);background:var(--ivory);break-inside:avoid}
-.gallery button:hover{border-color:var(--wine);transform:translateY(-4px)}
-.gallery img{width:100%;display:block}
-dialog{border:6px double var(--gold);background:var(--ivory);color:var(--ink);padding:18px;max-width:94vw;max-height:92vh;text-align:center}
-dialog::backdrop{background:#3a2a24cc}
-#big img{display:block;max-width:100%;max-height:70vh;margin:0 auto 10px}
-#guide{width:420px;text-align:left}
-#toast{position:fixed;left:50%;bottom:24px;translate:-50% 0;background:var(--wine);color:var(--ivory);padding:10px 24px;border-radius:99px;opacity:0;pointer-events:none;transition:.3s;z-index:9;width:max-content;max-width:90vw}
+html{font-size:14px}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:'Gowun Dodum',sans-serif;line-height:1.7}
+[hidden]{display:none!important}
+h1,h2,h3{font-weight:400;color:var(--deep)}
+header{text-align:center;padding:34px 16px 18px}
+header h1{font-size:1.5rem;margin:0;letter-spacing:.04em}
+header p{margin:4px 0 0;font-size:.9rem}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-block:1px solid var(--line);padding:2px 10px}
+button,.btn{font:inherit;font-size:.95rem;cursor:pointer;color:var(--txt);background:none;border:1px solid var(--line);border-radius:6px;padding:6px 16px;text-decoration:none}
+button:hover,.btn:hover,.main,button[aria-pressed=true]{background:var(--tint)}
+nav button{border:0;font-size:1.2rem;padding:4px 8px}
+:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
+main{max-width:480px;margin:auto;padding:8px 18px 40px}
+h2{font-size:1.1rem;text-align:center;margin:26px 0 12px}
+h3{font-size:1rem;margin:14px 0 4px}
+.grid{display:grid;gap:12px}
+a.card{display:block;color:inherit;text-decoration:none}
+article,.doc{border:1px solid var(--line);border-radius:8px;padding:12px 16px;background:#fff}
+a.card:hover article{border-color:var(--deep)}
+article p{margin:0}
+.doc code{background:var(--tint);border-radius:4px;padding:1px 5px;overflow-wrap:anywhere}
+.doc a{color:var(--deep)}
+.thumbs{display:flex;gap:8px;margin-top:4px}.thumbs img{width:33%;min-width:0;border-radius:4px}
+.row{display:flex;justify-content:center;gap:6px;margin:8px 0}
+#shot{display:block;max-width:100%;max-height:68vh;margin:14px auto;border:1px solid var(--line);border-radius:6px}
+.wide{display:block;width:100%;text-align:center;margin:8px 0;padding:9px}
+dialog{background:var(--bg);color:var(--txt)}
+dialog::backdrop{background:#7a4a1e44}
+#menu{margin:0;height:100%;max-height:100%;width:220px;border:0;border-right:1px solid var(--line);padding:14px 18px}
+#menu button{border:0;font-size:1.2rem;padding:0}
+#menu a{display:block;padding:11px 2px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+#menu a[aria-current]{color:var(--deep);font-weight:700}
+#toast{position:fixed;left:50%;bottom:24px;translate:-50% 0;background:var(--tint);border:1px solid var(--line);border-radius:6px;padding:8px 20px;width:max-content;opacity:0;pointer-events:none;transition:.3s}
 #toast.on{opacity:1}
-footer{text-align:center;padding:20px;font-size:.85rem}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-nav{justify-content:flex-start;padding:6px 12px}
-nav button{font-size:1.4rem;padding:2px 12px;border:0}
-#menu{margin:0;height:100%;max-height:100%;width:240px;text-align:left;border-width:0 6px 0 0}
-#menu a{display:block;padding:12px 8px;color:var(--wine);text-decoration:none;border-bottom:1px solid var(--gold)}
-#menu a[aria-current]{font-weight:700;background:var(--linen)}
-main{max-width:520px}[hidden]{display:none!important}
-.grid{grid-template-columns:1fr}a.card{color:inherit;text-decoration:none}
-.center{justify-content:center;margin:8px 0}
-#shot{display:block;max-width:100%;max-height:68vh;margin:14px auto;border:6px double var(--gold)}
-.wide{display:block;text-align:center;margin-top:10px;padding:10px}
-button[aria-pressed=true]{background:var(--wine);color:var(--ivory)}
-.doc{background:var(--ivory);border:1px solid var(--gold);padding:4px 20px 16px}
-.doc h3{margin-top:18px;color:var(--wine)}.doc code{overflow-wrap:anywhere}
-.thumbs{display:flex;gap:6px}.thumbs img{width:33%;min-width:0}
+footer{text-align:center;padding:10px 16px 24px;font-size:.8rem}
+h2{text-align:left;border-bottom:1px solid var(--line);padding-bottom:6px;display:flex;justify-content:space-between;align-items:baseline}
+h2 small{font-size:.8rem;color:var(--txt)}
+.crumb{display:block;margin-top:16px;font-size:.85rem;color:inherit;text-decoration:none}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:0 16px;margin:10px 0 0;border-top:1px solid var(--line);padding-top:8px;font-size:.85rem}
+.meta dt{opacity:.75}.meta dd{margin:0;text-align:right}
+.doc h3{border-bottom:1px solid var(--line);padding-bottom:4px;margin-top:22px}
+.swatch{display:flex;justify-content:center;gap:14px;font-size:.75rem;margin:-4px 0 14px}
+.swatch span::before{content:'';display:inline-block;width:12px;height:12px;border-radius:50%;border:1px solid var(--line);background:var(--s);margin-right:5px;vertical-align:-2px}
+footer{border-top:1px solid var(--line)}footer a{color:inherit}
 </style>
 </head>
 <body>
-<header><h1>🥀 SillyTavern Archive</h1><p>확장과 테마를 담은 작은 스크랩북</p></header>
+<header><h1>🥭 SillyTavern Archive</h1><p>확장과 테마 모음</p></header>
 <nav><button id="open" aria-label="메뉴 열기">☰</button></nav>
 <dialog id="menu"><form method="dialog"><button aria-label="메뉴 닫기">×</button></form>
 <a href="#all">전체</a><a href="#extension">확장</a><a href="#theme">테마</a><a href="#image">이미지</a></dialog>
 <main>
-<section data-in="all extension"><h2>확장</h2><div class="grid" id="list-extension"></div></section>
-<section data-in="all theme"><h2>테마</h2><div class="grid" id="list-theme"></div></section>
+<section data-in="all extension"><h2>확장 <small>1개</small></h2><div class="grid" id="list-extension"></div></section>
+<section data-in="all theme"><h2>테마 <small>1개 모음 · 6종</small></h2><div class="grid" id="list-theme"></div></section>
 <section data-in="image"><h2>이미지</h2><p style="text-align:center">아직 올라온 이미지가 없어요.</p></section>
-<section data-in="asmr"><h2>🔊 ASMR</h2><div class="doc">
+<section data-in="asmr"><a class="crumb" href="#extension">‹ 확장 목록</a><h2>🔊 ASMR <small>v1.1.0</small></h2><div class="doc">
 <p>SillyTavern에서 타자를 치거나 버튼·아이콘을 누를 때 소리나 진동을 내는 확장이에요.</p>
 <h3>설치</h3><ol><li>아래 주소를 복사해요.</li><li>SillyTavern 상단의 Extensions(블록 모양) 메뉴를 열어요.</li><li><b>Install extension</b>을 눌러요.</li><li>주소를 붙여넣고 설치해요.</li><li>화면을 새로고침해요.</li></ol>
 <p><code>https://github.com/mangolov3r/st_asmr</code></p>
@@ -84,32 +75,43 @@ button[aria-pressed=true]{background:var(--wine);color:var(--ivory)}
 <h3>업데이트</h3><p>설정 아래의 <b>업데이트 확인</b>을 눌러요.</p>
 <h3>안 될 때</h3><ul><li>소리가 안 나면 기기 음량, 동작 모드, 볼륨을 확인해요.</li><li>아이폰·아이패드 브라우저는 진동 기능을 지원하지 않아요.</li></ul>
 <p><a href="https://github.com/mangolov3r/st_asmr" target="_blank" rel="noopener">GitHub에서 보기</a></p></div></section>
-<section data-in="gardens"><h2>세 개의 정원</h2>
+<section data-in="gardens"><a class="crumb" href="#theme">‹ 테마 목록</a><h2>세 개의 정원 <small id="now">레몬 · 낮</small></h2>
 <div class="row center" id="garden"><button data-v="lemon" aria-pressed="true">레몬</button><button data-v="olive" aria-pressed="false">올리브</button><button data-v="pomegranate" aria-pressed="false">석류</button></div>
 <div class="row center" id="mode"><button data-v="light" aria-pressed="true">낮</button><button data-v="dark" aria-pressed="false">밤</button></div>
 <img id="shot" src="lemon-light.jpg" alt="테마 미리보기">
+<div class="swatch" id="swatch"></div>
 <a class="btn main wide" id="get" href="lemon_grove_light.json" download>이 테마 다운받기</a>
 <a class="btn wide" href="three_gardens_all.zip" download>전체 테마 다운받기 (zip)</a>
 <p>적용: User Settings → UI Theme 옆 가져오기 → 목록에서 선택<br><small>미리보기는 재현한 화면이라 실제와 조금 다를 수 있어요.</small></p></section>
 </main>
+<footer>SillyTavern Archive · 제작 <a href="https://github.com/mangolov3r" target="_blank" rel="noopener">mangolov3r</a><br>최근 업데이트 2026.12.28</footer>
 <div id="toast" role="status"></div>
 <script>
 /* 목록 카드는 여기서 추가·수정해요.
    page: 눌렀을 때 열 화면 이름 (새 상세 화면은 section data-in="이름"으로 추가하고 route()의 목록에도 넣기)
    link: 상세 화면 없이 바로 열 주소. thumbs: 미리보기 이미지 파일 */
 const archiveData=[
-  {category:'extension',page:'asmr',title:'🔊 ASMR',desc:'타자와 클릭에 소리나 진동을 더해요. 눌러서 설치법 보기'},
-  {category:'theme',page:'gardens',title:'세 개의 정원',desc:'레몬·올리브·석류, 낮과 밤 6종',thumbs:['lemon-light.jpg','olive-dark.jpg','pomegranate-light.jpg']},
+  {category:'extension',page:'asmr',title:'🔊 ASMR',meta:{'버전':'1.1.0','제작':'mangolov3r'},desc:'타자와 클릭에 소리나 진동을 더해요. 눌러서 설치법 보기'},
+  {category:'theme',page:'gardens',title:'세 개의 정원',meta:{'형식':'SillyTavern UI Theme (.json)','구성':'낮 3종 · 밤 3종'},desc:'레몬·올리브·석류, 낮과 밤 6종',thumbs:['lemon-light.jpg','olive-dark.jpg','pomegranate-light.jpg']},
 ];
 const $=s=>document.querySelector(s);
 for(const c of ['extension','theme'])$('#list-'+c).innerHTML=archiveData.filter(d=>d.category===c).map(d=>
-  `<a class="card" href="${d.page?'#'+d.page:d.link}"><article>${d.thumbs?`<div class="thumbs">${d.thumbs.map(t=>`<img src="${t}" alt="">`).join('')}</div>`:''}<h3>${d.title}</h3><p>${d.desc}</p></article></a>`).join('');
+  `<a class="card" href="${d.page?'#'+d.page:d.link}"><article>${d.thumbs?`<div class="thumbs">${d.thumbs.map(t=>`<img src="${t}" alt="">`).join('')}</div>`:''}<h3>${d.title}</h3><p>${d.desc}</p><dl class="meta">${Object.entries(d.meta).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl></article></a>`).join('');
 const files={lemon:['lemon_grove_light','lemon_grove_dark'],olive:['olive_grove_light_norim','olive_grove_dark_norim'],pomegranate:['pomegranate_garden_light_norim','pomegranate_garden_dark_norim']};
 const s={garden:'lemon',mode:'light'};
+const colors={lemon:[['#FFFBEA','#332E18','#6F5409'],['#272416','#EEEADA','#EBCB62']],olive:[['#F8F5E9','#2B2A1C','#4F5A24'],['#2A2C19','#ECE8DC','#C9D686']],pomegranate:[['#FBF4EE','#3B1D27','#8A2742'],['#27161B','#ECD8DF','#E4A1B3']]};
+const ko={lemon:'레몬',olive:'올리브',pomegranate:'석류'};
+function info(){
+  const m=s.mode==='light'?0:1;
+  $('#now').textContent=ko[s.garden]+' · '+['낮','밤'][m];
+  $('#swatch').innerHTML=['바탕','글자','포인트'].map((n,i)=>`<span style="--s:${colors[s.garden][m][i]}">${n}</span>`).join('');
+}
+info();
 for(const g of ['garden','mode'])$('#'+g).onclick=e=>{
   const b=e.target.closest('button');if(!b)return;
   s[g]=b.dataset.v;
   for(const x of $('#'+g).children)x.setAttribute('aria-pressed',x===b);
+  info();
   $('#shot').src=s.garden+'-'+s.mode+'.jpg';
   $('#get').href=files[s.garden][s.mode==='light'?0:1]+'.json';
 };
