@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>세 개의 정원 | SillyTavern 테마</title>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4e9b4;--ink:#332e18;--accent:#6f5409;--on:#fffbea}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Gowun Batang',serif;line-height:1.8;transition:background .4s,color .4s}
+main{max-width:920px;margin:auto;padding:48px 20px;display:grid;gap:32px;grid-template-columns:1fr 340px;align-items:start}
+h1{font-size:clamp(2.2rem,8vw,3.6rem);margin:0;line-height:1.25}
+h2{font-size:1.25rem;margin:36px 0 4px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+button,.get{font:inherit;cursor:pointer;border:1px solid var(--accent);background:none;color:inherit;border-radius:99px;padding:8px 18px}
+button[aria-pressed=true],.get{background:var(--accent);color:var(--on)}
+.get{display:inline-block;text-decoration:none;margin-top:24px;font-weight:700}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+figure{margin:0;text-align:center;font-size:.85rem}
+img{width:100%;border-radius:170px 170px 18px 18px;border:1px solid var(--accent);outline:1px solid var(--accent);outline-offset:6px}
+@media(max-width:700px){main{grid-template-columns:1fr}figure{max-width:340px;margin:8px auto}}
+</style>
+</head>
+<body>
+<main>
+<section>
+<h1>세 개의 정원</h1>
+<p>레몬, 올리브, 석류가 열리는 SillyTavern 테마. 낮의 정원과 밤의 정원 중에서 골라 가세요.</p>
+<div class="row" id="garden">
+<button data-v="lemon" aria-pressed="true">레몬</button><button data-v="olive" aria-pressed="false">올리브</button><button data-v="pomegranate" aria-pressed="false">석류</button>
+</div>
+<div class="row" id="mode">
+<button data-v="light" aria-pressed="true">낮</button><button data-v="dark" aria-pressed="false">밤</button>
+</div>
+<a class="get" id="get" download href="lemon_grove_light.json">이 테마 내려받기</a>
+<h2>적용하는 법</h2>
+<ol>
+<li>테마 파일을 내려받아요.</li>
+<li>SillyTavern에서 User Settings를 열어요.</li>
+<li>UI Theme 옆의 가져오기 버튼으로 파일을 선택해요.</li>
+<li>목록에서 새 테마를 고르면 끝이에요.</li>
+</ol>
+</section>
+<figure>
+<img id="shot" src="lemon-light.jpg" alt="레몬 낮 테마 미리보기">
+<figcaption>미리보기용으로 재현한 화면이라 실제와 조금 다를 수 있어요.</figcaption>
+</figure>
+</main>
+<script>
+const T={
+lemon:{name:'레몬',light:['lemon_grove_light','#f4e9b4','#332e18','#6f5409','#fffbea'],dark:['lemon_grove_dark','#221f12','#eeeada','#ebcb62','#272416']},
+olive:{name:'올리브',light:['olive_grove_light_norim','#e4e5cf','#2b2a1c','#4f5a24','#f8f5e9'],dark:['olive_grove_dark_norim','#202313','#ece8dc','#c9d686','#2a2c19']},
+pomegranate:{name:'석류',light:['pomegranate_garden_light_norim','#f3e3e1','#3b1d27','#8a2742','#fbf4ee'],dark:['pomegranate_garden_dark_norim','#221117','#ecd8df','#e4a1b3','#27161b']}};
+const s={garden:'lemon',mode:'light'};
+for(const g of ['garden','mode'])document.getElementById(g).onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  s[g]=b.dataset.v;
+  for(const x of b.parentNode.children)x.setAttribute('aria-pressed',x===b);
+  const [file,...c]=T[s.garden][s.mode];
+  ['bg','ink','accent','on'].forEach((k,i)=>document.documentElement.style.setProperty('--'+k,c[i]));
+  document.getElementById('get').href=file+'.json';
+  const img=document.getElementById('shot');
+  img.src=s.garden+'-'+s.mode+'.jpg';
+  img.alt=T[s.garden].name+(s.mode==='light'?' 낮':' 밤')+' 테마 미리보기';
+};
+</script>
+</body>
+</html>
