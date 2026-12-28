@@ -77,6 +77,44 @@ h2{margin:10px 0 8px;padding-bottom:4px}
 .wide{margin:6px 0;padding:7px}
 footer{padding:8px 16px 12px}
 .ask{display:flex;justify-content:space-between;align-items:center;margin-top:32px;padding:12px 2px 0;border-top:1px solid var(--line);font-size:.85rem}.ask button,.ask a{font:inherit;border:0;background:none;padding:4px 0;color:var(--deep);text-decoration:none}.ask i{font-style:normal;opacity:.4;margin:0 10px}
+.g-tools{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#g-gender{flex:1;max-width:240px}#g-view{width:132px}
+.g-tools button{display:flex;align-items:center;justify-content:center;gap:3px;min-height:34px;padding:2px 6px;white-space:nowrap}
+.g-tools svg{width:16px;height:16px;fill:currentColor}
+.g-tools button[aria-pressed=true]{color:var(--deep);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.chips button{border-radius:99px;padding:2px 12px;font-size:.85rem;background:#fff}
+.chips button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+.chips small{opacity:.7;margin-left:4px}
+#gallery{display:grid;gap:6px;grid-template-columns:repeat(3,minmax(0,1fr))}
+#gallery[data-view="4"]{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+#gallery[data-view=list]{grid-template-columns:1fr;gap:10px}
+.pic{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.pic .open{display:block;width:100%;padding:0;border:0;border-radius:0;aspect-ratio:1;overflow:hidden;background:var(--tint)}
+.pic img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .25s}
+.pic .open:hover img{transform:scale(1.04)}
+.pic .open:focus-visible{outline-offset:-3px}
+.pic .info{display:none}
+[data-view=list] .pic{display:grid;grid-template-columns:112px 1fr;align-items:center}
+[data-view=list] .info{display:block;padding:8px 12px;min-width:0}
+.info h3{margin:0 0 6px}
+.info .chips,#view .chips{margin:0;gap:4px}
+#view{width:min(94vw,640px);max-height:94vh;padding:10px;border:1px solid var(--line);border-radius:10px}
+#view::backdrop{background:#2a1a0ccc}
+#view img{display:block;width:100%;max-height:68vh;object-fit:contain;border-radius:6px;touch-action:pan-y}
+#view h3{margin:8px 0 6px}
+.v-bar{display:grid;grid-template-columns:1fr 1fr 1.4fr 1fr;gap:6px;margin-top:10px}
+.v-bar button,.v-bar a{text-align:center;padding:6px 0}
+.g-actions{position:sticky;top:44px;z-index:4;display:flex;justify-content:flex-end;gap:6px;background:var(--bg);padding:6px 0;margin:-6px 0 4px}
+.g-actions button{font-size:.85rem;padding:4px 12px}
+#g-download{margin-left:auto}
+.g-actions button:disabled{opacity:.5;cursor:default}
+.pic{position:relative}
+.picking .open::after{content:'';position:absolute;top:6px;left:6px;width:20px;height:20px;border-radius:50%;border:2px solid #fff;background:#0006}
+.picking .open[aria-pressed=true]::after{content:'✓';background:var(--deep);color:#fff;font-size:13px;line-height:16px;text-align:center}
+.picking .pic:has([aria-pressed=true]){border-color:var(--deep);box-shadow:0 0 0 2px var(--deep)}
+.picking .open[aria-pressed=true] img{opacity:.75}
+@media(prefers-reduced-motion:reduce){.pic img{transition:none}}
 </style>
 </head>
 <body>
@@ -86,7 +124,23 @@ footer{padding:8px 16px 12px}
 <main>
 <section data-in="all extension"><h2>확장 <small>1개</small></h2><div class="grid" id="list-extension"></div></section>
 <section data-in="all theme"><h2>테마 <small>2개 모음 · 8종</small></h2><div class="grid" id="list-theme"></div></section>
-<section data-in="image"><h2>이미지</h2><p style="text-align:center">아직 올라온 이미지가 없어요.</p></section>
+<section data-in="image"><h2>이미지 <small id="g-count" aria-live="polite"></small></h2>
+<div class="g-tools">
+<div class="seg" id="g-gender" role="group" aria-label="성별"></div>
+<div class="seg" id="g-view" role="group" aria-label="보기 방식">
+<button type="button" data-v="list" aria-label="리스트 보기" title="리스트"><svg viewBox="0 0 16 16"><path d="M1 2h4v4H1zM7 3h8v2H7zM1 10h4v4H1zM7 11h8v2H7z"/></svg></button>
+<button type="button" data-v="3" aria-label="갤러리 3열" title="3열"><svg viewBox="0 0 16 16"><path d="M1 3h4v4H1zM6 3h4v4H6zM11 3h4v4h-4zM1 9h4v4H1zM6 9h4v4H6zM11 9h4v4h-4z"/></svg><span>3</span></button>
+<button type="button" data-v="4" aria-label="갤러리 4열" title="4열"><svg viewBox="0 0 16 16"><path d="M1 3h2.6v4H1zM4.8 3h2.6v4H4.8zM8.6 3h2.6v4H8.6zM12.4 3H15v4h-2.6zM1 9h2.6v4H1zM4.8 9h2.6v4H4.8zM8.6 9h2.6v4H8.6zM12.4 9H15v4h-2.6z"/></svg><span>4</span></button>
+</div></div>
+<div class="chips" id="g-tags" role="group" aria-label="태그"></div>
+<div class="g-actions">
+<button type="button" id="g-select" aria-pressed="false">선택하기</button>
+<button type="button" id="g-pickall" hidden>모두 선택</button>
+<button type="button" class="main" id="g-download">전체 다운받기</button>
+</div>
+<div id="gallery"></div>
+<div id="g-empty" hidden><p>조건에 맞는 이미지가 없어요.</p><button type="button" id="g-reset">필터 초기화</button></div>
+</section>
 <section data-in="asmr"><a class="crumb" href="#extension">‹ 확장 목록</a><h2>🔊 ASMR <small>v1.1.0</small></h2><div class="doc">
 <p>SillyTavern에서 타자를 치거나 버튼·아이콘을 누를 때 소리나 진동을 내는 확장이에요.</p>
 <h3>설치</h3><ol><li>아래 주소를 복사해요.</li><li>SillyTavern 상단의 Extensions(블록 모양) 메뉴를 열어요.</li><li><b>Install extension</b>을 눌러요.</li><li>주소를 붙여넣고 설치해요.</li><li>화면을 새로고침해요.</li></ol>
@@ -118,8 +172,10 @@ footer{padding:8px 16px 12px}
 </div><div class="ask"><span>문의사항</span><span><button type="button" data-ask>주소 복사</button><i>·</i><a href="https://m.cafe.daum.net/subdued20club/VrjL/1017912" target="_blank" rel="noopener">이동 ↗</a></span></div>
 </section>
 </main>
-<footer>SillyTavern Archive · 제작 <a href="https://github.com/mangolov3r" target="_blank" rel="noopener">mangolov3r</a><br>최근 업데이트 2026.12.28</footer>
+<footer>SillyTavern Archive · 제작 <a href="https://github.com/mangolov3r" target="_blank" rel="noopener">mangolov3r</a><br>최근 업데이트 2026.12.29</footer>
 <div id="toast" role="status"></div>
+<dialog id="view" aria-labelledby="v-title"><img id="v-img" alt=""><h3 id="v-title"></h3><div class="chips" id="v-tags"></div>
+<div class="v-bar"><button type="button" id="v-prev">‹ 이전</button><button type="button" id="v-next">다음 ›</button><a class="btn main" id="v-down" download>다운받기</a><button type="button" id="v-close">닫기</button></div></dialog>
 <script>
 /* 목록 카드는 여기서 추가·수정해요.
    page: 눌렀을 때 열 화면 이름 (새 상세 화면은 section data-in="이름"으로 추가하고 route()의 목록에도 넣기)
@@ -184,6 +240,134 @@ for(const k of ['mode','device'])document.querySelector('#c-'+k).onclick=e=>{
   img.src=src;img.alt=(c.mode==='light'?'라이트':'다크')+(c.device?' PC':' 모바일')+' 미리보기 (눌러서 크게 보기)';
   document.querySelector('#c-full').href=src;
 };
+</script>
+<script>
+/* 이미지는 여기서 추가해요.
+   원본은 images/, 작은 미리보기는 images/thumb/ 에 같은 파일 이름으로 넣어요.
+   gender: '여성' 또는 '남성'. tags: 원하는 만큼 적으면 필터 버튼이 자동으로 생겨요. 새 이미지는 맨 위에 추가하면 먼저 보여요. */
+const imageData=[
+  {file:'hp-01.webp',title:'그리핀도르 · 자줏빛 머리',gender:'여성',tags:['해리포터','3d']},
+  {file:'hp-02.webp',title:'후플푸프 · 금발',gender:'여성',tags:['해리포터','3d']},
+  {file:'hp-03.webp',title:'그리핀도르 · 갈색 머리',gender:'여성',tags:['해리포터','3d']},
+  {file:'hp-04.webp',title:'슬리데린 · 흑발',gender:'여성',tags:['해리포터','3d']},
+  {file:'hp-05.webp',title:'래번클로 · 갈색 머리',gender:'여성',tags:['해리포터','3d']},
+  {file:'hp-06.webp',title:'그리핀도르 · 흑발',gender:'남성',tags:['해리포터','3d']},
+];
+{
+  const q=s=>document.querySelector(s),grid=q('#gallery'),box=q('#view');
+  const genders=['여성','남성'],allTags=[...new Set(imageData.flatMap(d=>d.tags))],picked=new Set();
+  let gender='',view='3',shown=[],now=0,picking=false,busy=false;
+  const sel=new Set();
+  try{const v=localStorage.getItem('gallery-view');if(['list','3','4'].includes(v))view=v}catch{}
+  const tagsOf=d=>[d.gender,...d.tags];
+  const chip=(t,label='#'+t)=>`<button type="button" data-tag="${t}" aria-pressed="${t===gender||picked.has(t)}">${label}</button>`;
+  function render(){
+    shown=imageData.filter(d=>(!gender||d.gender===gender)&&[...picked].every(t=>d.tags.includes(t)));
+    q('#g-count').textContent=shown.length+'장';
+    q('#g-gender').innerHTML=['',...genders].map(g=>`<button type="button" data-v="${g}" aria-pressed="${g===gender}">${g||'전체'}</button>`).join('');
+    const pool=imageData.filter(d=>!gender||d.gender===gender);
+    q('#g-tags').innerHTML=allTags.map(t=>chip(t,`#${t}<small>${pool.filter(d=>d.tags.includes(t)).length}</small>`)).join('');
+    for(const b of q('#g-view').children)b.setAttribute('aria-pressed',b.dataset.v===view);
+    grid.dataset.view=view;
+    grid.innerHTML=shown.map((d,i)=>`<article class="pic" style="padding:0"><button type="button" class="open" data-i="${i}" aria-label="${d.title} ${picking?'선택':'크게 보기'}"${picking?` aria-pressed="${sel.has(d.file)}"`:''}><img src="images/thumb/${d.file}" alt="${d.title}" loading="lazy"></button><div class="info"><h3>${d.title}</h3><div class="chips">${tagsOf(d).map(t=>chip(t)).join('')}</div></div></article>`).join('');
+    q('#g-empty').hidden=shown.length>0;
+    grid.classList.toggle('picking',picking);
+    actions();
+  }
+  function actions(){
+    const filtered=shown.length<imageData.length,every=shown.length>0&&shown.every(d=>sel.has(d.file));
+    q('#g-select').textContent=picking?'선택 취소':'선택하기';
+    q('#g-select').setAttribute('aria-pressed',picking);
+    q('#g-pickall').hidden=!picking;
+    q('#g-pickall').textContent=every?'모두 해제':'모두 선택';
+    const n=picking?sel.size:shown.length,b=q('#g-download');
+    b.textContent=busy?'준비 중…':picking?`선택한 ${n}장 받기`:filtered?`보이는 ${n}장 받기`:`전체 다운받기 (${n}장)`;
+    b.disabled=busy||!n;
+  }
+  function save(blob,name){
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);a.download=name;
+    document.body.append(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+  }
+  /* 압축 없이 묶는 ZIP (WebP는 이미 압축돼 있어요) */
+  function zip(files){
+    const table=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xEDB88320^(n>>>1):n>>>1;return n>>>0});
+    const crc=b=>{let c=~0;for(const x of b)c=table[(c^x)&255]^(c>>>8);return ~c>>>0};
+    const rec=(size,fields)=>{const v=new DataView(new ArrayBuffer(size));for(const [at,val,len] of fields)len===2?v.setUint16(at,val,true):v.setUint32(at,val,true);return new Uint8Array(v.buffer)};
+    const parts=[],dir=[];let offset=0;
+    for(const f of files){
+      const name=new TextEncoder().encode(f.name),c=crc(f.data),n=f.data.length;
+      const local=rec(30,[[0,0x04034b50],[4,20,2],[12,33,2],[14,c],[18,n],[22,n],[26,name.length,2]]);
+      dir.push(rec(46,[[0,0x02014b50],[4,20,2],[6,20,2],[14,33,2],[16,c],[20,n],[24,n],[28,name.length,2],[42,offset]]),name);
+      parts.push(local,name,f.data);offset+=30+name.length+n;
+    }
+    const size=dir.reduce((a,b)=>a+b.length,0);
+    return new Blob([...parts,...dir,rec(22,[[0,0x06054b50],[8,files.length,2],[10,files.length,2],[12,size],[16,offset]])],{type:'application/zip'});
+  }
+  function toggle(t){
+    if(genders.includes(t))gender=gender===t?'':t;
+    else picked.has(t)?picked.delete(t):picked.add(t);
+    render();
+  }
+  function show(i){
+    now=(i+shown.length)%shown.length;
+    const d=shown[now];
+    q('#v-img').src=q('#v-down').href='images/'+d.file;
+    q('#v-img').alt=d.title;
+    q('#v-title').textContent=d.title;
+    q('#v-tags').innerHTML=tagsOf(d).map(t=>chip(t)).join('');
+    if(!box.open)box.showModal();
+  }
+  q('#g-gender').onclick=e=>{const b=e.target.closest('button');if(b){gender=b.dataset.v;render()}};
+  q('#g-view').onclick=e=>{const b=e.target.closest('button');if(!b)return;view=b.dataset.v;try{localStorage.setItem('gallery-view',view)}catch{}render()};
+  q('#g-tags').onclick=e=>{const b=e.target.closest('[data-tag]');if(b)toggle(b.dataset.tag)};
+  grid.onclick=e=>{
+    const o=e.target.closest('.open'),t=e.target.closest('[data-tag]');
+    if(t)return toggle(t.dataset.tag);
+    if(!o)return;
+    if(!picking)return show(+o.dataset.i);
+    const f=shown[+o.dataset.i].file,on=!sel.has(f);
+    on?sel.add(f):sel.delete(f);
+    o.setAttribute('aria-pressed',on);actions();
+  };
+  q('#g-select').onclick=()=>{picking=!picking;sel.clear();render()};
+  q('#g-pickall').onclick=()=>{
+    const every=shown.every(d=>sel.has(d.file));
+    for(const d of shown)every?sel.delete(d.file):sel.add(d.file);
+    render();
+  };
+  q('#g-download').onclick=async()=>{
+    const list=picking?imageData.filter(d=>sel.has(d.file)):[...shown];
+    busy=true;actions();
+    try{
+      const files=await Promise.all(list.map(async d=>{
+        const r=await fetch('images/'+d.file);
+        if(!r.ok)throw new Error(r.status);
+        return {name:d.file,data:new Uint8Array(await r.arrayBuffer())};
+      }));
+      if(files.length===1)save(new Blob([files[0].data],{type:'image/webp'}),files[0].name);
+      else save(zip(files),'images.zip');
+    }catch{
+      const t=q('#toast');t.textContent='다운받지 못했어요. 다시 시도해 주세요.';t.classList.add('on');
+      setTimeout(()=>t.classList.remove('on'),2500);
+    }
+    busy=false;actions();
+  };
+  q('#g-reset').onclick=()=>{gender='';picked.clear();render()};
+  /* 크게 보기 창에서 태그를 누르면 그 태그만 모아 봐요 */
+  q('#v-tags').onclick=e=>{const b=e.target.closest('[data-tag]');if(!b)return;const t=b.dataset.tag;gender='';picked.clear();box.close();toggle(t)};
+  q('#v-prev').onclick=()=>show(now-1);
+  q('#v-next').onclick=()=>show(now+1);
+  q('#v-close').onclick=()=>box.close();
+  box.onclick=e=>{if(e.target===box)box.close()};
+  box.onkeydown=e=>{if(e.key==='ArrowLeft')show(now-1);if(e.key==='ArrowRight')show(now+1)};
+  let x=null;
+  q('#v-img').ontouchstart=e=>x=e.touches.length===1?e.touches[0].clientX:null;
+  q('#v-img').ontouchend=e=>{if(x===null)return;const dx=e.changedTouches[0].clientX-x;if(Math.abs(dx)>50)show(now+(dx<0?1:-1))};
+  addEventListener('hashchange',()=>box.close());
+  render();
+}
 </script>
 </body>
 </html>
