@@ -125,6 +125,7 @@ footer{padding:8px 16px 12px}
 <section data-in="all extension"><h2>확장 <small>1개</small></h2><div class="grid" id="list-extension"></div></section>
 <section data-in="all theme"><h2>테마 <small>4개 모음 · 22종</small></h2><div class="grid" id="list-theme"></div></section>
 <section data-in="image"><h2>이미지 <small id="g-count" aria-live="polite"></small></h2>
+<p>캐릭터·페르소나 이미지</p>
 <div class="g-tools">
 <div class="seg" id="g-gender" role="group" aria-label="성별"></div>
 <div class="seg" id="g-view" role="group" aria-label="보기 방식">
@@ -274,6 +275,7 @@ for(const k of ['mode','device'])document.querySelector('#c-'+k).onclick=e=>{
    원본은 images/, 작은 미리보기는 images/thumb/ 에 같은 파일 이름으로 넣어요.
    gender: '여성' 또는 '남성'. tags: 원하는 만큼 적으면 필터 버튼이 자동으로 생겨요. 새 이미지는 맨 위에 추가하면 먼저 보여요. */
 const imageData=[
+  {file:'hp-07.webp',title:'래번클로 · 금발',gender:'남성',tags:['해리포터','3d']},
   {file:'hp-01.webp',title:'그리핀도르 · 자줏빛 머리',gender:'여성',tags:['해리포터','3d']},
   {file:'hp-02.webp',title:'후플푸프 · 금발',gender:'여성',tags:['해리포터','3d']},
   {file:'hp-03.webp',title:'그리핀도르 · 갈색 머리',gender:'여성',tags:['해리포터','3d']},
