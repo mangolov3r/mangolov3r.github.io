@@ -114,16 +114,40 @@ footer{padding:8px 16px 12px}
 .picking .open[aria-pressed=true]::after{content:'✓';background:var(--deep);color:#fff;font-size:13px;line-height:16px;text-align:center}
 .picking .pic:has([aria-pressed=true]){border-color:var(--deep);box-shadow:0 0 0 2px var(--deep)}
 .picking .open[aria-pressed=true] img{opacity:.75}
-@media(prefers-reduced-motion:reduce){.pic img{transition:none}}
+@media(prefers-reduced-motion:reduce){.pic img,.m-fold::before{transition:none}}
+/* 메뉴 접기 */
+.m-row{display:flex;align-items:stretch;border-bottom:1px solid var(--line)}
+#menu .m-row a{flex:1;border:0}
+#menu .m-fold{width:44px;display:flex;align-items:center;justify-content:center;border-radius:0}
+.m-fold::before{content:'';width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.m-fold[aria-expanded=true]::before{transform:translateY(2px) rotate(225deg)}
+#menu .m-sub a{padding:8px 2px 8px 16px;font-size:.95rem;border-bottom:1px solid var(--line)}
+/* 테마 목록: 두 칸 카드 */
+#list-theme{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#list-theme a.card,#list-theme article{height:100%}
+#list-theme article{padding:0;overflow:hidden}
+#list-theme .cover{position:relative;aspect-ratio:1;background:var(--tint);border-bottom:1px solid var(--line)}
+#list-theme .cover img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+#list-theme .cover span{position:absolute;right:6px;bottom:6px;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:0 8px;font-size:.75rem}
+#list-theme h3{margin:6px 8px 0;font-size:.9rem;line-height:1.5}
+#list-theme p{margin:0 8px 8px;font-size:.75rem;opacity:.75}
+/* 색 버튼: 버튼마다 테두리를 따로 그려 줄 두께를 맞춤 */
+#s-color,#a-color{gap:6px;border:0;border-radius:0;overflow:visible}
+#s-color button,#a-color button{border:1px solid var(--line);border-radius:6px}
 </style>
 </head>
 <body>
 <nav><button id="open" aria-label="메뉴 열기">☰</button><a href="#all" class="brand">🥭 SillyTavern Archive</a></nav>
 <dialog id="menu"><form method="dialog"><button aria-label="메뉴 닫기">×</button></form>
-<a href="#all">전체</a><a href="#extension">확장</a><a href="#theme">테마</a><a href="#image">이미지</a></dialog>
+
+<div class="m-row"><a href="#extension">확장</a><button type="button" class="m-fold" aria-expanded="false" aria-controls="m-extension" aria-label="확장 목록 펼치기"></button></div>
+<div class="m-sub" id="m-extension" hidden></div>
+<div class="m-row"><a href="#theme">테마</a><button type="button" class="m-fold" aria-expanded="false" aria-controls="m-theme" aria-label="테마 목록 펼치기"></button></div>
+<div class="m-sub" id="m-theme" hidden></div>
+<a href="#image">이미지</a></dialog>
 <main>
 <section data-in="all extension"><h2>확장 <small>1개</small></h2><div class="grid" id="list-extension"></div></section>
-<section data-in="all theme"><h2>테마 <small>4개 모음 · 22종</small></h2><div class="grid" id="list-theme"></div></section>
+<section data-in="all theme"><h2>테마 <small>4개 모음 · 24종</small></h2><div class="grid" id="list-theme"></div></section>
 <section data-in="image"><h2>이미지 <small id="g-count" aria-live="polite"></small></h2>
 <p>캐릭터·페르소나 이미지</p>
 <div class="g-tools">
@@ -208,15 +232,22 @@ footer{padding:8px 16px 12px}
    page: 눌렀을 때 열 화면 이름 (새 상세 화면은 section data-in="이름"으로 추가하고 route()의 목록에도 넣기)
    link: 상세 화면 없이 바로 열 주소. thumbs: 미리보기 이미지 파일 */
 const archiveData=[
-  {category:'extension',page:'asmr',title:'🔊 ASMR',meta:{'버전':'1.1.0','제작':'mangolov3r'},desc:'타자와 클릭에 소리나 진동을 더해요. 눌러서 설치법 보기'},
-  {category:'theme',page:'sparkle',title:'‧₊˚ Sparkle✦Line˚₊‧',meta:{'형식':'SillyTavern UI Theme (.json)','구성':'라이트 6종 · 다크 4종'},desc:'별과 가는 선으로 꾸민 10종',thumbs:['sparkle_gold.jpg','sparkle_lavender.jpg','sparkle_blue_dark.jpg']},
-  {category:'theme',page:'aether',title:'🌙 에테르 베일',meta:{'형식':'SillyTavern UI Theme (.json)','구성':'라이트 4종 · 다크 2종'},desc:'오일파스텔 구름과 달 장식의 테마 6종',thumbs:['aether_veil_ivory.jpg','aether_veil_rose.jpg','aether_veil_navy.jpg']},
-  {category:'theme',page:'crystal',title:'💎 크리스탈 스티커',meta:{'형식':'SillyTavern UI Theme (.json)','구성':'라이트 · 다크'},desc:'보석 하트와 리본으로 꾸민 2종',thumbs:['crystal-light.jpg','crystal-dark.jpg']},
-  {category:'theme',page:'gardens',title:'세 개의 정원',meta:{'형식':'SillyTavern UI Theme (.json)','구성':'낮 3종 · 밤 3종'},desc:'레몬·올리브·석류, 낮과 밤 6종',thumbs:['lemon-light.jpg?v=2','olive-dark.jpg?v=2','pomegranate-light.jpg?v=2']},
+  {category:'extension',page:'asmr',nav:'🔊ASMR',title:'🔊 ASMR',meta:{'버전':'1.1.0','제작':'mangolov3r'},desc:'타자와 클릭에 소리나 진동을 더해요. 눌러서 설치법 보기'},
+  {category:'theme',page:'sparkle',nav:'‧₊˚ Sparkle✦Line˚₊‧',count:'10종',short:'라이트 6 · 다크 4',title:'‧₊˚ Sparkle✦Line˚₊‧',meta:{'형식':'SillyTavern UI Theme (.json)','구성':'라이트 6종 · 다크 4종'},desc:'별과 가는 선으로 꾸민 10종',thumbs:['sparkle_gold.jpg','sparkle_lavender.jpg','sparkle_blue_dark.jpg']},
+  {category:'theme',page:'aether',nav:'🌙에테르 베일',count:'6종',short:'라이트 4 · 다크 2',title:'🌙 에테르 베일',meta:{'형식':'SillyTavern UI Theme (.json)','구성':'라이트 4종 · 다크 2종'},desc:'오일파스텔 구름과 달 장식의 테마 6종',thumbs:['aether_veil_ivory.jpg','aether_veil_rose.jpg','aether_veil_navy.jpg']},
+  {category:'theme',page:'crystal',nav:'💎크리스탈 스티커',count:'2종',short:'라이트 · 다크',title:'💎 크리스탈 스티커',meta:{'형식':'SillyTavern UI Theme (.json)','구성':'라이트 · 다크'},desc:'보석 하트와 리본으로 꾸민 2종',thumbs:['crystal-light.jpg','crystal-dark.jpg']},
+  {category:'theme',page:'gardens',nav:'🍃세 개의 정원',count:'6종',short:'낮 3 · 밤 3',title:'세 개의 정원',meta:{'형식':'SillyTavern UI Theme (.json)','구성':'낮 3종 · 밤 3종'},desc:'레몬·올리브·석류, 낮과 밤 6종',thumbs:['lemon-light.jpg?v=2','olive-dark.jpg?v=2','pomegranate-light.jpg?v=2']},
 ];
 const $=s=>document.querySelector(s);
-for(const c of ['extension','theme'])$('#list-'+c).innerHTML=archiveData.filter(d=>d.category===c).map(d=>
-  `<a class="card" href="${d.page?'#'+d.page:d.link}"><article>${d.thumbs?`<div class="thumbs">${d.thumbs.map(t=>`<img src="${t}" alt="">`).join('')}</div>`:''}<h3>${d.title}</h3><p>${d.desc}</p><dl class="meta">${Object.entries(d.meta).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl></article></a>`).join('');
+const link=d=>d.page?'#'+d.page:d.link;
+const inCategory=c=>archiveData.filter(d=>d.category===c);
+$('#list-extension').innerHTML=inCategory('extension').map(d=>
+  `<a class="card" href="${link(d)}"><article>${d.thumbs?`<div class="thumbs">${d.thumbs.map(t=>`<img src="${t}" alt="">`).join('')}</div>`:''}<h3>${d.title}</h3><p>${d.desc}</p><dl class="meta">${Object.entries(d.meta).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl></article></a>`).join('');
+$('#list-theme').innerHTML=inCategory('theme').map(d=>
+  `<a class="card" href="${link(d)}"><article><div class="cover"><img src="${d.thumbs[0]}" alt=""><span>${d.count}</span></div><h3>${d.title}</h3><p>${d.short}</p></article></a>`).join('');
+for(const c of ['extension','theme'])$('#m-'+c).innerHTML=inCategory(c).map(d=>`<a href="${link(d)}">${d.nav}</a>`).join('');
+const fold=(b,open)=>{b.setAttribute('aria-expanded',open);$('#'+b.getAttribute('aria-controls')).hidden=!open};
+for(const b of document.querySelectorAll('.m-fold'))b.onclick=()=>fold(b,b.getAttribute('aria-expanded')!=='true');
 const files={lemon:['three_gardens_lemon_day','three_gardens_lemon_night'],olive:['three_gardens_olive_day','three_gardens_olive_night'],pomegranate:['three_gardens_pomegranate_day','three_gardens_pomegranate_night']};
 const s={garden:'lemon',mode:'light',device:''};
 const colors={lemon:[['#FFFBEA','#332E18','#6F5409'],['#272416','#EEEADA','#EBCB62']],olive:[['#F8F5E9','#2B2A1C','#4F5A24'],['#2A2C19','#ECE8DC','#C9D686']],pomegranate:[['#FBF4EE','#3B1D27','#8A2742'],['#27161B','#ECD8DF','#E4A1B3']]};
@@ -248,6 +279,7 @@ function route(){
   const h=location.hash.slice(1),v=['extension','theme','image','asmr','gardens','crystal','aether','sparkle'].includes(h)?h:'all';
   for(const x of document.querySelectorAll('main section'))x.hidden=!x.dataset.in.split(' ').includes(v);
   for(const a of document.querySelectorAll('#menu a'))a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
+  for(const b of document.querySelectorAll('.m-fold'))if($('#'+b.getAttribute('aria-controls')).querySelector('[aria-current]'))fold(b,true);
   scrollTo(0,0);
 }
 addEventListener('hashchange',route);route();
