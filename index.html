@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SillyTavern Archive</title>
+<title>🥭 SillyTavern Archive</title>
 <style>
 :root{--txt:#7A4A1E;--line:#EBB45A;--deep:#B86200;--bg:#FFFCF3;--tint:#FFF1CC}
 *{box-sizing:border-box}
@@ -291,11 +291,35 @@ main[data-page=all] #gallery{display:grid;grid-template-columns:repeat(4,minmax(
 main[data-page=all] #gallery .pic:nth-child(n+5),main[data-page=all] #gallery .info{display:none}
 main[data-page=all] #gallery .pic{display:block}
 @media(min-width:760px){main[data-page=all] #list-theme{grid-template-columns:repeat(6,minmax(0,1fr))}}
+
+/* ── 망고 ── */
+:root{--mango:#ffa41b;--deep:#b35c00;--tint:#fff4df;--line:#f1e5d0}
+nav{background:#ffc145;border-bottom:0}.brand,nav button{color:#3a2200}
+nav button:hover{background:#ffffff55}
+h2 small{color:var(--deep)}
+.btn.main,button.main,.main.wide{background:var(--mango);border-color:var(--mango);color:#2e1b00}
+.btn.main:hover,button.main:hover{background:#ffb94a}
+.chips button[aria-pressed=true]{background:var(--mango);border-color:var(--mango);color:#2e1b00}
+.seg button[aria-pressed=true],.g-tools .seg button[aria-pressed=true]{background:var(--mango);color:#2e1b00}
+#toast{background:#3a2200}
+[data-view=list] .pic{grid-template-columns:120px 1fr;align-items:stretch}
+[data-view=list] .pic .open{aspect-ratio:auto;height:100%;min-height:150px;position:relative}
+[data-view=list] .pic .open img{position:absolute;inset:0;object-position:top}
+[data-view=list] .info{display:flex;flex-direction:column;justify-content:space-between;gap:10px;padding:10px}
+.p-bar{grid-template-columns:1fr 1fr}.p-bar>*{white-space:nowrap;padding:6px 4px}
+#sheet{width:min(100%,560px);max-width:100%;margin:auto auto 0;border:0;border-radius:20px 20px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));background:#fff}
+#sheet::backdrop{background:#2a1a0c99}
+.s-head{display:flex;align-items:center;gap:10px}
+.s-head img{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:top}
+.s-head b{flex:1}.s-head button{border:0}
+#sheet .md{max-height:52vh;font-size:.8rem}
+#sheet-copy{width:100%;min-height:46px;font-weight:700}
+@media(min-width:700px){#sheet{margin:auto;border-radius:20px}}
 </style>
 </head>
 <body>
-<nav><button id="open" aria-label="메뉴 열기"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button><a href="#all" class="brand">SillyTavern Archive</a></nav>
-<dialog id="menu"><div class="m-head"><b>SillyTavern Archive</b><form method="dialog"><button aria-label="메뉴 닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form></div>
+<nav><button id="open" aria-label="메뉴 열기"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button><a href="#all" class="brand">🥭 SillyTavern Archive</a></nav>
+<dialog id="menu"><div class="m-head"><b>🥭 SillyTavern Archive</b><form method="dialog"><button aria-label="메뉴 닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form></div>
 <a class="m-title" href="#extension">확장</a><div class="m-sub" id="m-extension"></div>
 <a class="m-title" href="#theme">테마</a><div class="m-sub" id="m-theme"></div>
 <a class="m-title" href="#image">이미지</a></dialog>
@@ -401,8 +425,9 @@ main[data-page=all] #gallery .pic{display:block}
 </main>
 <footer>최근 업데이트 2027.01.02</footer>
 <div id="toast" role="status"></div>
+<dialog id="sheet" aria-labelledby="sheet-t"><div class="s-head"><img id="sheet-img" alt=""><b id="sheet-t">외형묘사</b><button type="button" id="sheet-close" aria-label="닫기">✕</button></div><pre class="md" id="sheet-md" tabindex="0"></pre><button type="button" class="main" id="sheet-copy">복사하기</button></dialog>
 <dialog id="view" aria-labelledby="v-title"><img id="v-img" alt=""><h3 id="v-title"></h3><div class="chips" id="v-tags"></div>
-<div id="v-extra" hidden><pre class="md" id="v-md"></pre><button type="button" id="v-copy">외형묘사 복사</button></div>
+<div id="v-extra" hidden><button type="button" class="main" id="v-copy">외형묘사 보기</button></div>
 <div class="v-bar"><button type="button" id="v-prev">‹ 이전</button><button type="button" id="v-next">다음 ›</button><a class="btn main" id="v-down" download>다운받기</a><button type="button" id="v-close">닫기</button></div></dialog>
 <script>
 /* 목록 카드는 여기서 추가·수정해요.
@@ -608,7 +633,7 @@ const imageData=[
     q('#g-tags').innerHTML=[...new Set(items().flatMap(d=>d.tags))].map(t=>chip(t,`#${t}<small>${pool.filter(d=>d.tags.includes(t)).length}</small>`)).join('');
     for(const b of q('#g-view').children)b.setAttribute('aria-pressed',b.dataset.v===view);
     grid.dataset.view=view;
-    grid.innerHTML=shown.map((d,i)=>`<article class="pic" style="padding:0"><button type="button" class="open" data-i="${i}" aria-label="${d.title} ${picking?'선택':'크게 보기'}"${picking?` aria-pressed="${sel.has(d.file)}"`:''}><img src="images/thumb/${d.file}" alt="${d.title}" loading="lazy"></button><div class="info">${d.md?'':`<h3>${d.title}</h3>`}<div class="chips">${tagsOf(d).map(t=>chip(t)).join('')}</div>${d.md?`<pre class="md" tabindex="0">${d.md}</pre><div class="p-bar"><button type="button" class="main" data-copy="${i}">외형묘사 복사</button><a class="btn" href="images/${d.file}" download>이미지 받기</a></div>`:''}</div></article>`).join('');
+    grid.innerHTML=shown.map((d,i)=>`<article class="pic" style="padding:0"><button type="button" class="open" data-i="${i}" aria-label="${d.title} ${picking?'선택':'크게 보기'}"${picking?` aria-pressed="${sel.has(d.file)}"`:''}><img src="images/thumb/${d.file}" alt="${d.title}" loading="lazy"></button><div class="info">${d.md?'':`<h3>${d.title}</h3>`}<div class="chips">${tagsOf(d).map(t=>chip(t)).join('')}</div><div class="p-bar"><button type="button" class="main" data-copy="${i}">외형묘사</button><a class="btn" href="images/${d.file}" download>다운받기</a></div></div></article>`).join('');
     q('#g-empty').hidden=shown.length>0;
     grid.classList.toggle('picking',picking);
     actions();
@@ -655,7 +680,6 @@ const imageData=[
     q('#v-img').src=q('#v-down').href='images/'+d.file;
     q('#v-img').alt=d.title;
     q('#v-title').textContent=d.title;
-    q('#v-md').textContent=d.md||'';
     q('#v-extra').hidden=!d.md;
     box.classList.toggle('is-persona',!!d.md);
     q('#v-tags').innerHTML=tagsOf(d).map(t=>chip(t)).join('');
@@ -668,7 +692,7 @@ const imageData=[
     const o=e.target.closest('.open'),t=e.target.closest('[data-tag]');
     if(t)return toggle(t.dataset.tag);
     const cp=e.target.closest('[data-copy]');
-    if(cp)return copy(shown[+cp.dataset.copy].md);
+    if(cp)return openSheet(shown[+cp.dataset.copy]);
     if(!o)return;
     if(!picking)return show(+o.dataset.i);
     const f=shown[+o.dataset.i].file,on=!sel.has(f);
@@ -713,7 +737,13 @@ const imageData=[
     box.close();
   });
   addEventListener('hashchange',()=>{if(q('main').dataset.page==='all'){gender='';picked.clear();sel.clear();picking=false;render()}});
-  q('#v-copy').onclick=async e=>{const b=e.currentTarget;await copy(shown[now].md);b.textContent='복사됨';setTimeout(()=>b.textContent='외형묘사 복사',2000)};
+  q('#v-copy').onclick=()=>openSheet(shown[now]);
+  const sheet=q('#sheet'),sc=q('#sheet-copy');
+  function openSheet(d){q('#sheet-img').src='images/thumb/'+d.file;q('#sheet-md').textContent=d.md;sc.textContent='복사하기';sheet.showModal();q('#sheet-md').scrollTop=0}
+  sc.onclick=async()=>{await copy(q('#sheet-md').textContent);sc.textContent='복사됐어요 ✓'};
+  q('#sheet-close').onclick=()=>sheet.close();
+  sheet.onclick=e=>{if(e.target===sheet)sheet.close()};
+  addEventListener('hashchange',()=>sheet.close());
   render();
 }
 </script>
