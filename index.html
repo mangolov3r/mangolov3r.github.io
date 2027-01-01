@@ -292,29 +292,33 @@ main[data-page=all] #gallery .pic:nth-child(n+5),main[data-page=all] #gallery .i
 main[data-page=all] #gallery .pic{display:block}
 @media(min-width:760px){main[data-page=all] #list-theme{grid-template-columns:repeat(6,minmax(0,1fr))}}
 
-/* ── 망고 ── */
-:root{--mango:#ffa41b;--deep:#b35c00;--tint:#fff4df;--line:#f1e5d0}
-nav{background:#ffc145;border-bottom:0}.brand,nav button{color:#3a2200}
-nav button:hover{background:#ffffff55}
-h2 small{color:var(--deep)}
-.btn.main,button.main,.main.wide{background:var(--mango);border-color:var(--mango);color:#2e1b00}
-.btn.main:hover,button.main:hover{background:#ffb94a}
-.chips button[aria-pressed=true]{background:var(--mango);border-color:var(--mango);color:#2e1b00}
-.seg button[aria-pressed=true],.g-tools .seg button[aria-pressed=true]{background:var(--mango);color:#2e1b00}
-#toast{background:#3a2200}
+/* ── 망고 포인트 ── */
+:root{--mango:#f29a1f;--deep:#a85a00;--tint:#f7f6f4;--line:#e9e7e3}
+nav{border-bottom:2px solid var(--mango)}
 [data-view=list] .pic{grid-template-columns:120px 1fr;align-items:stretch}
 [data-view=list] .pic .open{aspect-ratio:auto;height:100%;min-height:150px;position:relative}
 [data-view=list] .pic .open img{position:absolute;inset:0;object-position:top}
 [data-view=list] .info{display:flex;flex-direction:column;justify-content:space-between;gap:10px;padding:10px}
 .p-bar{grid-template-columns:1fr 1fr}.p-bar>*{white-space:nowrap;padding:6px 4px}
 #sheet{width:min(100%,560px);max-width:100%;margin:auto auto 0;border:0;border-radius:20px 20px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));background:#fff}
-#sheet::backdrop{background:#2a1a0c99}
+#sheet::backdrop{background:#0008}
 .s-head{display:flex;align-items:center;gap:10px}
 .s-head img{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:top}
 .s-head b{flex:1}.s-head button{border:0}
 #sheet .md{max-height:52vh;font-size:.8rem}
 #sheet-copy{width:100%;min-height:46px;font-weight:700}
 @media(min-width:700px){#sheet{margin:auto;border-radius:20px}}
+
+/* ── 부드러운 색감 ── */
+:root{--txt:#55483d;--sub:#8c7f72;--line:#eee5da;--deep:#a8672c;--mango:#eeb56c;--tint:#f8f1e7;--bg:#fffcf7}
+nav,.g-actions,dialog#menu,dialog#view,#sheet{background:var(--bg)}
+nav{border-bottom:1px solid var(--line)}
+h1,h2,h3,.brand{color:var(--txt)}
+.btn.main,button.main,.main.wide{background:#f8dfbd;border-color:#f8dfbd;color:#5c4025}
+.btn.main:hover,button.main:hover{background:#f4d4a8}
+.chips button[aria-pressed=true]{background:#f8dfbd;border-color:#f8dfbd;color:#5c4025}
+.seg button[aria-pressed=true],.g-tools .seg button[aria-pressed=true]{background:#fff;color:#5c4025}
+#toast{background:#6b5848}
 </style>
 </head>
 <body>
