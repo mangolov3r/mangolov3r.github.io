@@ -4,8 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SillyTavern Archive</title>
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Playfair+Display:ital,wght@1,500;1,700&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet">
 <style>
 :root{--txt:#7A4A1E;--line:#EBB45A;--deep:#B86200;--bg:#FFFCF3;--tint:#FFF1CC}
 *{box-sizing:border-box}
@@ -160,22 +158,146 @@ footer{padding:8px 16px 12px}
 #menu .m-sub a{padding:9px 4px 9px 8px;font-size:.9rem;border-bottom:1px dashed var(--line)}
 #menu .m-sub a:last-child{border-bottom:0}
 #menu .m-sub a[aria-current]{background:#fff;border-radius:6px}
+
+/* ── 새 디자인 ── */
+:root{--txt:#24211e;--sub:#77716a;--line:#e9e6e1;--deep:#b45f00;--mango:#f29a1f;--bg:#fff;--tint:#f7f5f2}
+html{font-size:15px}
+body{font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.65;letter-spacing:-.015em;word-break:keep-all}
+h1,h2,h3{color:var(--txt);font-weight:700;letter-spacing:-.03em}
+nav{display:flex;gap:8px;height:58px;padding:0 max(14px,calc((100% - 1040px)/2));border:0;border-bottom:1px solid var(--line)}
+.brand{color:var(--txt);font-weight:800;font-size:1.1rem}
+main,main:is(*){max-width:1076px;margin:auto;padding:8px 18px 48px}
+h2{font-size:1.5rem;border:0;margin:24px 0 16px;padding:0;gap:10px}
+h2 small{color:var(--deep);font-size:.85rem;font-weight:600}
+button,.btn{border-color:var(--line);border-radius:10px}
+button:hover,.btn:hover,button[aria-pressed=true]{background:var(--tint)}
+.btn.main,button.main,.main.wide{background:var(--txt);border-color:var(--txt);color:#fff;font-weight:600}
+.btn.main:hover,button.main:hover{background:#45403a}
+.wide{padding:11px;border-radius:12px}
+article,.doc{border-color:var(--line);border-radius:14px}
+#list-extension{grid-template-columns:repeat(auto-fill,minmax(270px,1fr));max-width:none}
+#list-extension article{height:100%;padding:18px 20px}
+#list-extension p{color:var(--sub);font-size:.9rem}
+a.card article{transition:border-color .2s,box-shadow .2s}
+a.card:hover article{border-color:var(--mango);box-shadow:0 6px 20px #0000000d}
+#list-theme{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px;max-width:none}
+#list-theme article{border:0;border-radius:0;background:none;overflow:visible}
+#list-theme a.card:hover article{box-shadow:none}
+#list-theme .cover{aspect-ratio:4/5;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+#list-theme .cover img{transition:transform .25s}
+#list-theme a.card:hover img{transform:scale(1.03)}
+#list-theme .cover span{border:0;right:8px;bottom:8px;font-weight:600}
+#list-theme h3{margin:10px 2px 0;font-size:.95rem}
+#list-theme p{margin:0 2px;color:var(--sub);opacity:1}
+@media(min-width:760px){#list-theme{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.crumb{display:inline-block;margin-top:18px;color:var(--sub)}
+.doc{border:0;padding:0;background:none;max-width:640px;margin-inline:auto}
+section[data-in=asmr],section[data-in=shelf]{max-width:640px;margin:auto}
+.doc code{background:var(--tint);padding:8px 12px;display:block;border-radius:10px}
+.doc li code{display:inline;padding:1px 5px}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;padding:14px 2px;font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';color:var(--sub);font-size:1.2rem;line-height:1}
+details[open] summary::after{content:'−'}
+details>:not(summary){margin:0 0 14px}
+.pick{background:var(--tint);border:0;border-radius:14px;padding:14px}
+.pick>b{color:var(--txt);font-weight:700}
+.opts button{border-color:var(--line)}
+.opts button[aria-pressed=true]{background:#fff;color:var(--txt);border:2px solid var(--mango);font-weight:700}
+.opts button[aria-pressed=true] .dot{border:1px solid #0003}
+.device button[aria-pressed=true]{color:var(--txt);border-bottom-color:var(--mango)}
+.shot{border-color:var(--line);border-radius:14px}
+.theme-page .lead{color:var(--sub)}
+.theme-page,section[data-in=shelf],section[data-in=asmr]{overflow-wrap:anywhere}
+@media(min-width:860px){
+.theme-page:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) 380px;column-gap:48px;align-content:start;align-items:start;grid-auto-flow:row dense}
+.theme-page>*{grid-column:2;width:100%}
+.theme-page>.crumb{grid-column:1/-1}
+.theme-page>.device{grid-column:1;grid-row:2;max-width:none;margin-top:16px}
+.theme-page>a[id$=full],.theme-page>a:has(>.shot){grid-column:1;grid-row:3/span 7}
+.theme-page>.note{grid-column:1;grid-row:10}
+.theme-page .shot{max-height:76vh}
+}
+.ask{color:var(--sub)}
+#menu{border-color:var(--line);width:250px}
+.m-row,#menu a{border-color:var(--line)}
+#menu .m-sub{background:var(--tint);border:0;border-radius:10px}
+#menu a[aria-current]{color:var(--deep)}
+.chips button[aria-pressed=true]{background:var(--txt);border-color:var(--txt)}
+@media(min-width:760px){#gallery,#gallery[data-view]:not([data-view=list]){grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}}
+.g-actions{top:58px}
+nav{position:sticky}
+#toast{background:var(--txt);color:#fff;border:0}
+footer{color:var(--sub);border-color:var(--line);padding:18px}
+
+/* ── 다듬기 ── */
+html{font-size:14px}
+nav svg,#menu svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;display:block}
+nav button,#menu .m-head button{border:0;background:none;padding:8px;border-radius:8px}
+.brand{font-size:1rem;font-weight:700}
+h2{font-size:1.3rem}h2 small,.grid+h2 small{color:var(--sub);font-weight:500}
+#menu{width:min(280px,80vw);padding:10px 12px 24px;border:0;box-shadow:8px 0 30px #0000001a}
+#menu::backdrop{background:#0005}
+#menu:focus,#menu :focus:not(:focus-visible){outline:0}
+.m-head{display:flex;justify-content:space-between;align-items:center;padding:0 0 6px 10px}
+#menu a,#menu .m-sub a{border:0;border-radius:8px;padding:9px 10px;font-size:1rem}
+#menu a.m-title{margin-top:14px;font-size:.8rem;font-weight:600;color:var(--sub)}
+#menu .m-sub{background:none;margin:0;padding:0;border-radius:0}
+#menu a:hover,#menu a[aria-current],#menu .m-sub a[aria-current]{background:var(--tint)}
+#menu a[aria-current]{color:var(--txt);font-weight:700}
+#list-extension{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:0 32px}
+#list-extension article{display:flex;align-items:center;justify-content:space-between;gap:14px;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:14px 2px;background:none}
+#list-extension h3{margin:0;font-size:1rem}
+#list-extension h3 small{margin-left:8px;font-size:.75rem;font-weight:500;color:var(--sub)}
+#list-extension article>span{color:var(--sub);font-size:1.3rem}
+#list-extension a.card:hover article{box-shadow:none}
+.btn.main,button.main,.main.wide,.wide{border-radius:10px;padding:9px;font-size:.95rem}
+summary{padding:13px 2px;font-weight:500}
+
+/* ── 통일감 정리 ── */
+:root{--r:10px;--r-lg:14px}
+html{font-size:15px}
+h2{font-size:1.3rem;margin:20px 0 14px;flex-wrap:wrap}
+h2 small,.crumb,.ask,.theme-page .lead{font-size:.87rem}
+.device small,.theme-page .note,#list-theme p,#list-theme .cover span,.pick-row>span,#list-extension h3 small,footer,.chips button,.chips small{font-size:.8rem}
+.theme-page .note{opacity:1;color:var(--sub)}
+.doc{font-size:.93rem}
+button,.btn{font-size:.9rem;min-height:38px;border-radius:var(--r)}
+.btn{display:inline-flex;align-items:center;justify-content:center}.btn.wide{display:flex}
+nav button,#menu button,.ask button{min-height:0}
+.chips button{min-height:30px;border-radius:99px}
+.opts button,.shot,.pic{border-radius:var(--r)}
+.seg{border:0;background:var(--tint);padding:3px;gap:3px;border-radius:var(--r)}
+.seg button,.g-tools .seg button{border:0;border-radius:8px;background:none;min-height:32px;color:var(--sub)}
+.seg button+button{border:0}
+.seg button[aria-pressed=true]{background:#fff;color:var(--txt);font-weight:700;box-shadow:0 1px 3px #0002}
+.g-actions button{min-height:34px}
+.tabs{display:flex;border-bottom:1px solid var(--line);margin-bottom:12px}
+.tabs a{flex:1;text-align:center;padding:10px;color:var(--sub);text-decoration:none;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs a[aria-current]{color:var(--txt);font-weight:700;border-bottom-color:var(--mango)}
+#gallery.persona{grid-template-columns:1fr;gap:16px;max-width:760px;margin:auto}
+@media(min-width:700px){#gallery.persona{grid-template-columns:1fr 1fr}}
+.persona .pic{border-radius:var(--r-lg)}
+.persona .pic .open{aspect-ratio:4/5}.persona .pic img{object-position:top}
+.persona .info{display:block;padding:10px}
+.md{margin:8px 0;padding:10px;background:var(--tint);border-radius:var(--r);font:.75rem/1.55 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:normal;overflow-wrap:anywhere;max-height:170px;overflow:auto;letter-spacing:0;text-align:left}
+.p-bar{display:grid;grid-template-columns:2fr 1fr;gap:6px}
+#view .md{max-height:22vh}#view.is-persona img{max-height:46vh}#view.is-persona h3{display:none}
+#v-copy{width:100%}
 </style>
 </head>
 <body>
-<nav><button id="open" aria-label="메뉴 열기">☰</button><a href="#all" class="brand">🥭 SillyTavern Archive</a></nav>
-<dialog id="menu"><form method="dialog"><button aria-label="메뉴 닫기">×</button></form>
-
-<div class="m-row"><a href="#extension">확장</a><button type="button" class="m-fold" aria-expanded="false" aria-controls="m-extension" aria-label="확장 목록 펼치기"></button></div>
-<div class="m-sub" id="m-extension" hidden></div>
-<div class="m-row"><a href="#theme">테마</a><button type="button" class="m-fold" aria-expanded="false" aria-controls="m-theme" aria-label="테마 목록 펼치기"></button></div>
-<div class="m-sub" id="m-theme" hidden></div>
-<a href="#image">이미지</a></dialog>
+<nav><button id="open" aria-label="메뉴 열기"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button><a href="#all" class="brand">SillyTavern Archive</a></nav>
+<dialog id="menu"><div class="m-head"><b>SillyTavern Archive</b><form method="dialog"><button aria-label="메뉴 닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form></div>
+<a class="m-title" href="#extension">확장</a><div class="m-sub" id="m-extension"></div>
+<a class="m-title" href="#theme">테마</a><div class="m-sub" id="m-theme"></div>
+<a class="m-title" href="#image">이미지</a><div class="m-sub"><a href="#image">캐릭터</a><a href="#persona">페르소나</a></div></dialog>
 <main>
 <section data-in="all extension"><h2>확장 <small>2개</small></h2><div class="grid" id="list-extension"></div></section>
 <section data-in="all theme"><h2>테마 <small>5개 모음 · 26종</small></h2><div class="grid" id="list-theme"></div></section>
-<section data-in="image"><h2>이미지 <small id="g-count" aria-live="polite"></small></h2>
-<p>캐릭터·페르소나 이미지</p>
+<section data-in="image persona"><h2>이미지 <small id="g-count" aria-live="polite"></small></h2>
+<div class="tabs" id="g-tabs"><a href="#image">캐릭터</a><a href="#persona">페르소나</a></div>
 <div class="g-tools">
 <div class="seg" id="g-gender" role="group" aria-label="성별"></div>
 <div class="seg" id="g-view" role="group" aria-label="보기 방식">
@@ -192,16 +314,13 @@ footer{padding:8px 16px 12px}
 <div id="gallery"></div>
 <div id="g-empty" hidden><p>조건에 맞는 이미지가 없어요.</p><button type="button" id="g-reset">필터 초기화</button></div>
 </section>
-<section data-in="asmr"><a class="crumb" href="#extension">‹ 확장 목록</a><h2>🔊 ASMR <small>v1.1.0</small></h2><div class="doc">
+<section data-in="asmr"><a class="crumb" href="#extension">‹ 확장 목록</a><h2>ASMR <small>v1.1.0</small></h2><div class="doc">
 <p>SillyTavern에서 타자를 치거나 버튼·아이콘을 누를 때 소리나 진동을 내는 확장이에요.</p>
-<h3>설치</h3><ol><li>아래 주소를 복사해요.</li><li>SillyTavern 상단의 Extensions(블록 모양) 메뉴를 열어요.</li><li><b>Install extension</b>을 눌러요.</li><li>주소를 붙여넣고 설치해요.</li><li>화면을 새로고침해요.</li></ol>
 <p><code>https://github.com/mangolov3r/st_asmr</code></p>
 <button class="main wide" id="copy" style="width:100%">Git URL 복사</button>
-<h3>설정 여는 법</h3><p>Extensions 메뉴에서 <b>🔊ASMR</b> 항목을 펼쳐요. 입력창에 <code>/sb-settings</code>를 쳐도 돼요.</p>
-<h3>설정 항목</h3><ul><li>동작 모드: ASMR 사운드 / 진동 모드 / 무음</li><li>음색: 조약돌, 우드, 물, 연필, 꿀, 얼음</li><li>볼륨 조절</li><li>타자 소리·진동, 버튼 소리·진동을 따로 켜고 끄기</li><li>타건 테스트, 클릭 테스트</li></ul>
-<h3>명령어</h3><ul><li><code>/sb-mode asmr</code> (vibrate, silent)</li><li><code>/sb-play key</code> 또는 <code>tap</code></li></ul>
-<h3>업데이트</h3><p>설정 아래의 <b>업데이트 확인</b>을 눌러요.</p>
-<h3>안 될 때</h3><ul><li>소리가 안 나면 기기 음량, 동작 모드, 볼륨을 확인해요.</li><li>아이폰·아이패드 브라우저는 진동 기능을 지원하지 않아요.</li></ul>
+<details><summary>설치 방법</summary><ol><li>아래 주소를 복사해요.</li><li>SillyTavern 상단의 Extensions(블록 모양) 메뉴를 열어요.</li><li><b>Install extension</b>을 눌러요.</li><li>주소를 붙여넣고 설치해요.</li><li>화면을 새로고침해요.</li></ol></details>
+<details><summary>사용법</summary><p>Extensions 메뉴에서 <b>🔊ASMR</b> 항목을 펼쳐요. 입력창에 <code>/sb-settings</code>를 쳐도 돼요.</p><ul><li>동작 모드: ASMR 사운드 / 진동 모드 / 무음</li><li>음색: 조약돌, 우드, 물, 연필, 꿀, 얼음</li><li>볼륨 조절</li><li>타자 소리·진동, 버튼 소리·진동을 따로 켜고 끄기</li><li>타건 테스트, 클릭 테스트</li></ul><ul><li><code>/sb-mode asmr</code> (vibrate, silent)</li><li><code>/sb-play key</code> 또는 <code>tap</code></li></ul></details>
+<details><summary>업데이트·문제 해결</summary><p>설정 아래의 <b>업데이트 확인</b>을 눌러요.</p><ul><li>소리가 안 나면 기기 음량, 동작 모드, 볼륨을 확인해요.</li><li>아이폰·아이패드 브라우저는 진동 기능을 지원하지 않아요.</li></ul></details>
 <p><a href="https://github.com/mangolov3r/st_asmr" target="_blank" rel="noopener">GitHub에서 보기</a></p></div><div class="ask"><span>문의사항</span><span><button type="button" data-ask>주소 복사</button><i>·</i><a href="https://m.cafe.daum.net/subdued20club/VrjL/1017912" target="_blank" rel="noopener">이동 ↗</a></span></div>
 </section>
 <section data-in="janwol" class="theme-page"><a class="crumb" href="#theme">‹ 테마 목록</a><h2>잔월 殘月​⋆ ⋅ ☾ ⋅ ⋆ <small id="j-now">낮</small></h2>
@@ -213,8 +332,7 @@ footer{padding:8px 16px 12px}
 <a class="btn main wide" id="j-get" href="jaNwol_day.json" download>이 테마 다운받기</a>
 <a class="btn wide" href="jaNwol_all.zip" download>전체 테마 다운받기 (zip)</a>
 <div class="doc">
-<h3>특징</h3><ul><li>낮은 식어버린 새벽빛, 밤은 짙은 남색</li><li>채팅창 위로 번져 내려오는 물안개 상단 배너</li><li>세로로 긴 프로필, 캐릭터는 왼쪽 · 유저는 오른쪽</li><li>손그림 상단 아이콘과 깃펜 전송 버튼</li></ul>
-<h3>적용</h3><ol><li>원하는 파일을 내려받아요.</li><li>SillyTavern의 User Settings를 열어요.</li><li>UI Theme 옆 가져오기를 눌러 파일을 골라요.</li><li>목록에서 테마를 선택해요.</li></ol>
+<details><summary>설치 방법</summary><ol><li>원하는 파일을 내려받아요.</li><li>SillyTavern의 User Settings를 열어요.</li><li>UI Theme 옆 가져오기를 눌러 파일을 골라요.</li><li>목록에서 테마를 선택해요.</li></ol></details>
 </div><div class="ask"><span>문의사항</span><span><button type="button" data-ask>주소 복사</button><i>·</i><a href="https://m.cafe.daum.net/subdued20club/VrjL/1017912" target="_blank" rel="noopener">이동 ↗</a></span></div>
 </section>
 <section data-in="sparkle" class="theme-page"><a class="crumb" href="#theme">‹ 테마 목록</a><h2>‧₊˚ Sparkle✦Line˚₊‧ <small id="s-now">골드</small></h2>
@@ -226,11 +344,10 @@ footer{padding:8px 16px 12px}
 <a class="btn main wide" id="s-get" href="sparkle_gold.json" download>이 테마 다운받기</a>
 <a class="btn wide" href="sparkle_line_all.zip" download>전체 테마 다운받기 (zip)</a>
 <div class="doc">
-<h3>특징</h3><ul><li>라이트 6종(골드 · 로즈 · 블루 · 세이지 · 라벤더 · 화이트), 다크 4종(블루 · 세이지 · 로즈 · 블랙)</li><li>이중선 말풍선과 별 장식</li><li>선으로 그린 상단 아이콘</li></ul>
-<h3>적용</h3><ol><li>원하는 파일을 내려받아요.</li><li>SillyTavern의 User Settings를 열어요.</li><li>UI Theme 옆 가져오기를 눌러 파일을 골라요.</li><li>목록에서 테마를 선택해요.</li></ol>
+<details><summary>설치 방법</summary><ol><li>원하는 파일을 내려받아요.</li><li>SillyTavern의 User Settings를 열어요.</li><li>UI Theme 옆 가져오기를 눌러 파일을 골라요.</li><li>목록에서 테마를 선택해요.</li></ol></details>
 </div><div class="ask"><span>문의사항</span><span><button type="button" data-ask>주소 복사</button><i>·</i><a href="https://m.cafe.daum.net/subdued20club/VrjL/1017912" target="_blank" rel="noopener">이동 ↗</a></span></div>
 </section>
-<section data-in="aether" class="theme-page"><a class="crumb" href="#theme">‹ 테마 목록</a><h2>🌙 에테르 베일 <small id="a-now">아이보리</small></h2>
+<section data-in="aether" class="theme-page"><a class="crumb" href="#theme">‹ 테마 목록</a><h2>에테르 베일 <small id="a-now">아이보리</small></h2>
 <p class="lead">오일파스텔 질감의 구름, 초승달, 실크 리본으로 꾸민 테마예요.</p>
 <div class="pick"><b>테마 고르기</b><div class="pick-row"><span>색</span><div class="opts" id="a-color" role="group" aria-label="색" style="--cols:2"><button type="button" data-v="ivory" aria-pressed="true"><i class="dot" style="--a:#FBF7EF;--b:#7A6540"></i>아이보리</button><button type="button" data-v="misty_blue" aria-pressed="false"><i class="dot" style="--a:#F7F9FC;--b:#536A8F"></i>미스티 블루</button><button type="button" data-v="rose" aria-pressed="false"><i class="dot" style="--a:#FCF7F8;--b:#8A585F"></i>로즈</button><button type="button" data-v="sage" aria-pressed="false"><i class="dot" style="--a:#F9FBF8;--b:#6D845E"></i>세이지</button><button type="button" data-v="navy" aria-pressed="false"><i class="dot" style="--a:#2A3550;--b:#D8B875"></i>네이비</button><button type="button" data-v="black_silver" aria-pressed="false"><i class="dot" style="--a:#232426;--b:#A2A5AB"></i>블랙 실버</button></div></div></div>
 <div class="device"><small>미리보기 화면</small><div id="a-mode" role="group" aria-label="미리보기 화면"><button type="button" data-v="" aria-pressed="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 1h6a1 1 0 011 1v12a1 1 0 01-1 1H5a1 1 0 01-1-1V2a1 1 0 011-1zm0 2v9h6V3z"/></svg>모바일</button><button type="button" data-v="-pc" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 2h14v9H9v2h2v1H5v-1h2v-2H1zm1.5 1.5v6h11v-6z"/></svg>PC</button></div></div>
@@ -239,11 +356,10 @@ footer{padding:8px 16px 12px}
 <a class="btn main wide" id="a-get" href="aether_veil_ivory.json" download>이 테마 다운받기</a>
 <a class="btn wide" href="aether_veil_all.zip" download>전체 테마 다운받기 (zip)</a>
 <div class="doc">
-<h3>특징</h3><ul><li>아이보리 · 미스티 블루 · 로즈 · 세이지는 라이트, 네이비 · 블랙 실버는 다크</li><li>상단바에서 흘러내리는 구름과 손그림 아이콘</li><li>아치형 프로필, 유저 메시지는 오른쪽 정렬</li><li>대사 아래 은은한 파스텔 밑줄</li><li>깃펜 전송 버튼과 달 장식 구분선</li></ul>
-<h3>적용</h3><ol><li>원하는 파일을 내려받아요.</li><li>SillyTavern의 User Settings를 열어요.</li><li>UI Theme 옆 가져오기를 눌러 파일을 골라요.</li><li>목록에서 테마를 선택해요.</li></ol>
+<details><summary>설치 방법</summary><ol><li>원하는 파일을 내려받아요.</li><li>SillyTavern의 User Settings를 열어요.</li><li>UI Theme 옆 가져오기를 눌러 파일을 골라요.</li><li>목록에서 테마를 선택해요.</li></ol></details>
 </div><div class="ask"><span>문의사항</span><span><button type="button" data-ask>주소 복사</button><i>·</i><a href="https://m.cafe.daum.net/subdued20club/VrjL/1017912" target="_blank" rel="noopener">이동 ↗</a></span></div>
 </section>
-<section data-in="crystal" class="theme-page"><a class="crumb" href="#theme">‹ 테마 목록</a><h2>💎 크리스탈 스티커 <small id="c-now">라이트</small></h2>
+<section data-in="crystal" class="theme-page"><a class="crumb" href="#theme">‹ 테마 목록</a><h2>크리스탈 스티커 <small id="c-now">라이트</small></h2>
 <p class="lead">말풍선과 메뉴를 보석 하트, 리본, 별로 꾸민 테마예요.</p>
 <div class="pick"><b>테마 고르기</b><div class="pick-row"><span>색</span><div class="opts" id="c-mode" role="group" aria-label="색" style="--cols:2"><button type="button" data-v="light" aria-pressed="true"><i class="dot" style="--a:#FFF6EC;--b:#E79AB8"></i>라이트</button><button type="button" data-v="dark" aria-pressed="false"><i class="dot" style="--a:#3A1D36;--b:#E79AB8"></i>다크</button></div></div></div>
 <div class="device"><small>미리보기 화면</small><div id="c-device" role="group" aria-label="미리보기 화면"><button type="button" data-v="" aria-pressed="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 1h6a1 1 0 011 1v12a1 1 0 01-1 1H5a1 1 0 01-1-1V2a1 1 0 011-1zm0 2v9h6V3z"/></svg>모바일</button><button type="button" data-v="-pc" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 2h14v9H9v2h2v1H5v-1h2v-2H1zm1.5 1.5v6h11v-6z"/></svg>PC</button></div></div>
@@ -252,11 +368,10 @@ footer{padding:8px 16px 12px}
 <a class="btn main wide" id="c-get" href="crystal_sticker_light.json" download>이 테마 다운받기</a>
 <button type="button" class="wide" id="c-all">전체 테마 다운받기</button>
 <div class="doc">
-<h3>특징</h3><ul><li>라이트는 크림색, 다크는 짙은 플럼색 바탕</li><li>상단 메뉴 아이콘이 색색의 보석 하트</li><li>프로필이 말풍선 위쪽에 놓이는 채팅 배치</li><li>글꼴: 고운돋움, 고운바탕</li></ul>
-<h3>적용</h3><ol><li>원하는 파일을 내려받아요.</li><li>SillyTavern의 User Settings를 열어요.</li><li>UI Theme 옆 가져오기를 눌러 파일을 골라요.</li><li>목록에서 테마를 선택해요.</li></ol>
+<details><summary>설치 방법</summary><ol><li>원하는 파일을 내려받아요.</li><li>SillyTavern의 User Settings를 열어요.</li><li>UI Theme 옆 가져오기를 눌러 파일을 골라요.</li><li>목록에서 테마를 선택해요.</li></ol></details>
 </div><div class="ask"><span>문의사항</span><span><button type="button" data-ask>주소 복사</button><i>·</i><a href="https://m.cafe.daum.net/subdued20club/VrjL/1017912" target="_blank" rel="noopener">이동 ↗</a></span></div>
 </section>
-<section data-in="gardens" class="theme-page"><a class="crumb" href="#theme">‹ 테마 목록</a><h2>🍃 세 개의 정원 <small id="now">레몬 · 낮</small></h2>
+<section data-in="gardens" class="theme-page"><a class="crumb" href="#theme">‹ 테마 목록</a><h2>세 개의 정원 <small id="now">레몬 · 낮</small></h2>
 <p class="lead">레몬·올리브·석류 정원을 낮과 밤으로 담은 테마예요.</p>
 <div class="pick"><b>테마 고르기</b><div class="pick-row"><span>정원</span><div class="opts" id="garden" role="group" aria-label="정원" style="--cols:3"><button type="button" data-v="lemon" aria-pressed="true"><i class="dot" style="--a:#FFFBEA;--b:#D9B93C"></i>레몬</button><button type="button" data-v="olive" aria-pressed="false"><i class="dot" style="--a:#F8F5E9;--b:#6E7A35"></i>올리브</button><button type="button" data-v="pomegranate" aria-pressed="false"><i class="dot" style="--a:#FBF4EE;--b:#8A2742"></i>석류</button></div></div><div class="pick-row"><span>시간</span><div class="opts" id="mode" role="group" aria-label="시간" style="--cols:2"><button type="button" data-v="light" aria-pressed="true">낮</button><button type="button" data-v="dark" aria-pressed="false">밤</button></div></div></div>
 <div class="device"><small>미리보기 화면</small><div id="device" role="group" aria-label="미리보기 화면"><button type="button" data-v="" aria-pressed="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 1h6a1 1 0 011 1v12a1 1 0 01-1 1H5a1 1 0 01-1-1V2a1 1 0 011-1zm0 2v9h6V3z"/></svg>모바일</button><button type="button" data-v="-pc" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 2h14v9H9v2h2v1H5v-1h2v-2H1zm1.5 1.5v6h11v-6z"/></svg>PC</button></div></div>
@@ -265,46 +380,42 @@ footer{padding:8px 16px 12px}
 <a class="btn main wide" id="get" href="three_gardens_lemon_day.json" download>이 테마 다운받기</a>
 <a class="btn wide" href="three_gardens_all.zip" download>전체 테마 다운받기 (zip)</a>
 <div class="doc">
-<h3>특징</h3><ul><li>레몬 · 올리브 · 석류 세 가지 정원</li><li>정원마다 낮과 밤, 모두 6종</li></ul>
-<h3>적용</h3><ol><li>원하는 파일을 내려받아요.</li><li>SillyTavern의 User Settings를 열어요.</li><li>UI Theme 옆 가져오기를 눌러 파일을 골라요.</li><li>목록에서 테마를 선택해요.</li></ol>
+<details><summary>설치 방법</summary><ol><li>원하는 파일을 내려받아요.</li><li>SillyTavern의 User Settings를 열어요.</li><li>UI Theme 옆 가져오기를 눌러 파일을 골라요.</li><li>목록에서 테마를 선택해요.</li></ol></details>
 </div><div class="ask"><span>문의사항</span><span><button type="button" data-ask>주소 복사</button><i>·</i><a href="https://m.cafe.daum.net/subdued20club/VrjL/1017912" target="_blank" rel="noopener">이동 ↗</a></span></div>
 </section>
-<section data-in="shelf"><a class="crumb" href="#extension">‹ 확장 목록</a><h2>📚 캐릭터 서랍 <small>v1.2.0</small></h2><div class="doc">
+<section data-in="shelf"><a class="crumb" href="#extension">‹ 확장 목록</a><h2>캐릭터 서랍 <small>v1.2.0</small></h2><div class="doc">
 <p>SillyTavern 캐릭터를 폴더, 즐겨찾기, 메모로 정리하는 확장이에요. PC와 모바일에서 쓸 수 있어요.</p>
-<h3>설치</h3><ol><li>아래 주소를 복사해요.</li><li>SillyTavern 상단의 Extensions(블록 모양) 메뉴를 열어요.</li><li><b>Install extension</b>을 눌러요.</li><li>주소를 붙여넣고 설치해요.</li><li>화면을 새로고침해요.</li></ol>
 <p><code>https://github.com/mangolov3r/Character-Shelf</code></p>
 <button class="main wide" id="copy-shelf" style="width:100%">Git URL 복사</button>
-<h3>여는 법</h3><p>캐릭터 목록 위의 <b>폴더 트리 아이콘</b>이나 입력창 옆 <b>마법봉 메뉴 &gt; 캐릭터 서랍</b>을 눌러요.</p>
-<h3>사용법</h3><ul><li><b>즐겨찾기</b>: 카드의 ☆를 눌러요. SillyTavern 즐겨찾기와 연동돼요.</li><li><b>상세 정보·메모</b>: 카드의 ⓘ를 눌러요.</li><li><b>여러 명 선택</b>: PC는 Ctrl(⌘)+클릭, 모바일은 길게 눌러요.</li><li><b>폴더로 옮기기</b>: 선택한 뒤 “이동” 목록에서 골라요. PC는 드래그도 돼요.</li><li><b>폴더 이미지·메모</b>: 폴더에 들어가서 🖼 이미지·메모를 눌러요.</li><li><b>보기 방식·카드 크기</b>: 폴더+캐릭터 / 폴더별 펼침 / 캐릭터만, 열은 자동 또는 2~6열</li><li><b>alt 겹치기</b>: 캐릭터를 선택해 alt로 겹치기를 누르고 🗂 겹침을 켜요.</li><li><b>자동 정리</b>: ✨ 자동 정리에서 alt·세계관·제작자·태그 후보를 확인해요. 누르기 전에는 바뀌지 않아요.</li><li><b>중복 카드</b>: 🔍 중복 찾기를 눌러요.</li></ul>
-<h3>백업</h3><p><b>전체</b> 탭의 <b>💾 백업</b>으로 저장하고 <b>📥 복원</b>으로 되돌려요. 즐겨찾기는 캐릭터 카드에 저장돼서 백업 파일에 들어가지 않아요.</p>
-<h3>업데이트</h3><p>캐릭터 서랍 상단의 <b>🔄 업데이트</b>를 눌러요.</p>
-<h3>알아두세요</h3><ul><li>폴더를 지워도 캐릭터는 삭제되지 않아요.</li><li><b>중복 찾기의 삭제 버튼은 카드 파일을 실제로 삭제하며 되돌릴 수 없어요.</b> 채팅 파일은 남아요.</li></ul>
-<h3>안 될 때</h3><ul><li>설치에 실패하면 SillyTavern을 실행하는 기기에 Git이 설치돼 있는지 확인해요.</li></ul>
+<details><summary>설치 방법</summary><ol><li>아래 주소를 복사해요.</li><li>SillyTavern 상단의 Extensions(블록 모양) 메뉴를 열어요.</li><li><b>Install extension</b>을 눌러요.</li><li>주소를 붙여넣고 설치해요.</li><li>화면을 새로고침해요.</li></ol><ul><li>설치에 실패하면 SillyTavern을 실행하는 기기에 Git이 설치돼 있는지 확인해요.</li></ul></details>
+<details><summary>사용법</summary><p>캐릭터 목록 위의 <b>폴더 트리 아이콘</b>이나 입력창 옆 <b>마법봉 메뉴 &gt; 캐릭터 서랍</b>을 눌러요.</p><ul><li><b>즐겨찾기</b>: 카드의 ☆를 눌러요. SillyTavern 즐겨찾기와 연동돼요.</li><li><b>상세 정보·메모</b>: 카드의 ⓘ를 눌러요.</li><li><b>여러 명 선택</b>: PC는 Ctrl(⌘)+클릭, 모바일은 길게 눌러요.</li><li><b>폴더로 옮기기</b>: 선택한 뒤 “이동” 목록에서 골라요. PC는 드래그도 돼요.</li><li><b>폴더 이미지·메모</b>: 폴더에 들어가서 🖼 이미지·메모를 눌러요.</li><li><b>보기 방식·카드 크기</b>: 폴더+캐릭터 / 폴더별 펼침 / 캐릭터만, 열은 자동 또는 2~6열</li><li><b>alt 겹치기</b>: 캐릭터를 선택해 alt로 겹치기를 누르고 🗂 겹침을 켜요.</li><li><b>자동 정리</b>: ✨ 자동 정리에서 alt·세계관·제작자·태그 후보를 확인해요. 누르기 전에는 바뀌지 않아요.</li><li><b>중복 카드</b>: 🔍 중복 찾기를 눌러요.</li></ul></details>
+<details><summary>백업·업데이트·주의</summary><p><b>전체</b> 탭의 <b>💾 백업</b>으로 저장하고 <b>📥 복원</b>으로 되돌려요. 즐겨찾기는 캐릭터 카드에 저장돼서 백업 파일에 들어가지 않아요.</p><p>캐릭터 서랍 상단의 <b>🔄 업데이트</b>를 눌러요.</p><ul><li>폴더를 지워도 캐릭터는 삭제되지 않아요.</li><li><b>중복 찾기의 삭제 버튼은 카드 파일을 실제로 삭제하며 되돌릴 수 없어요.</b> 채팅 파일은 남아요.</li></ul></details>
 <p><a href="https://github.com/mangolov3r/Character-Shelf" target="_blank" rel="noopener">GitHub에서 보기</a></p></div><div class="ask"><span>문의사항</span><span><button type="button" data-ask>주소 복사</button><i>·</i><a href="https://m.cafe.daum.net/subdued20club/VrjL/1017912" target="_blank" rel="noopener">이동 ↗</a></span></div>
 </section>
 </main>
-<footer>SillyTavern Archive · 제작 <a href="https://github.com/mangolov3r" target="_blank" rel="noopener">mangolov3r</a><br>최근 업데이트 2027.01.02</footer>
+<footer>최근 업데이트 2027.01.02</footer>
 <div id="toast" role="status"></div>
 <dialog id="view" aria-labelledby="v-title"><img id="v-img" alt=""><h3 id="v-title"></h3><div class="chips" id="v-tags"></div>
+<div id="v-extra" hidden><pre class="md" id="v-md"></pre><button type="button" id="v-copy">외형묘사 복사</button></div>
 <div class="v-bar"><button type="button" id="v-prev">‹ 이전</button><button type="button" id="v-next">다음 ›</button><a class="btn main" id="v-down" download>다운받기</a><button type="button" id="v-close">닫기</button></div></dialog>
 <script>
 /* 목록 카드는 여기서 추가·수정해요.
    page: 눌렀을 때 열 화면 이름 (새 상세 화면은 section data-in="이름"으로 추가하고 route()의 목록에도 넣기)
    link: 상세 화면 없이 바로 열 주소. thumbs: 미리보기 이미지 파일 */
 const archiveData=[
-  {category:'extension',page:'asmr',nav:'🔊ASMR',title:'🔊 ASMR',meta:{'버전':'1.1.0','제작':'mangolov3r'},desc:'타자와 클릭에 소리나 진동을 더해요. 눌러서 설치법 보기'},
-  {category:'extension',page:'shelf',nav:'📚캐릭터 서랍',title:'📚 캐릭터 서랍',meta:{'버전':'1.2.0','제작':'mangolov3r'},desc:'캐릭터를 폴더, 즐겨찾기, 메모로 정리해요. 눌러서 설치법 보기'},
+  {category:'extension',page:'asmr',nav:'ASMR',title:'ASMR',ver:'v1.1.0',desc:'타자와 클릭에 소리나 진동을 더해요.'},
+  {category:'extension',page:'shelf',nav:'캐릭터 서랍',title:'캐릭터 서랍',ver:'v1.2.0',desc:'캐릭터를 폴더, 즐겨찾기, 메모로 정리해요.'},
   {category:'theme',page:'janwol',nav:'잔월 殘月​⋆ ⋅ ☾ ⋅ ⋆',count:'2종',short:'낮 · 밤',title:'잔월 殘月​⋆ ⋅ ☾ ⋅ ⋆',meta:{'형식':'SillyTavern UI Theme (.json)','구성':'낮 · 밤'},desc:'호수 위에 남은 달, 낮과 밤 2종',thumbs:['jaNwol_day.jpg','jaNwol_night.jpg']},
   {category:'theme',page:'sparkle',nav:'‧₊˚ Sparkle✦Line˚₊‧',count:'10종',short:'라이트 6 · 다크 4',title:'‧₊˚ Sparkle✦Line˚₊‧',meta:{'형식':'SillyTavern UI Theme (.json)','구성':'라이트 6종 · 다크 4종'},desc:'별과 가는 선으로 꾸민 10종',thumbs:['sparkle_gold.jpg','sparkle_lavender.jpg','sparkle_blue_dark.jpg']},
-  {category:'theme',page:'aether',nav:'🌙에테르 베일',count:'6종',short:'라이트 4 · 다크 2',title:'🌙 에테르 베일',meta:{'형식':'SillyTavern UI Theme (.json)','구성':'라이트 4종 · 다크 2종'},desc:'오일파스텔 구름과 달 장식의 테마 6종',thumbs:['aether_veil_ivory.jpg','aether_veil_rose.jpg','aether_veil_navy.jpg']},
-  {category:'theme',page:'crystal',nav:'💎크리스탈 스티커',count:'2종',short:'라이트 · 다크',title:'💎 크리스탈 스티커',meta:{'형식':'SillyTavern UI Theme (.json)','구성':'라이트 · 다크'},desc:'보석 하트와 리본으로 꾸민 2종',thumbs:['crystal-light.jpg','crystal-dark.jpg']},
-  {category:'theme',page:'gardens',nav:'🍃세 개의 정원',count:'6종',short:'낮 3 · 밤 3',title:'세 개의 정원',meta:{'형식':'SillyTavern UI Theme (.json)','구성':'낮 3종 · 밤 3종'},desc:'레몬·올리브·석류, 낮과 밤 6종',thumbs:['lemon-light.jpg?v=2','olive-dark.jpg?v=2','pomegranate-light.jpg?v=2']},
+  {category:'theme',page:'aether',nav:'에테르 베일',count:'6종',short:'라이트 4 · 다크 2',title:'에테르 베일',meta:{'형식':'SillyTavern UI Theme (.json)','구성':'라이트 4종 · 다크 2종'},desc:'오일파스텔 구름과 달 장식의 테마 6종',thumbs:['aether_veil_ivory.jpg','aether_veil_rose.jpg','aether_veil_navy.jpg']},
+  {category:'theme',page:'crystal',nav:'크리스탈 스티커',count:'2종',short:'라이트 · 다크',title:'크리스탈 스티커',meta:{'형식':'SillyTavern UI Theme (.json)','구성':'라이트 · 다크'},desc:'보석 하트와 리본으로 꾸민 2종',thumbs:['crystal-light.jpg','crystal-dark.jpg']},
+  {category:'theme',page:'gardens',nav:'세 개의 정원',count:'6종',short:'낮 3 · 밤 3',title:'세 개의 정원',meta:{'형식':'SillyTavern UI Theme (.json)','구성':'낮 3종 · 밤 3종'},desc:'레몬·올리브·석류, 낮과 밤 6종',thumbs:['lemon-light.jpg?v=2','olive-dark.jpg?v=2','pomegranate-light.jpg?v=2']},
 ];
 const $=s=>document.querySelector(s);
 const link=d=>d.page?'#'+d.page:d.link;
 const inCategory=c=>archiveData.filter(d=>d.category===c);
 $('#list-extension').innerHTML=inCategory('extension').map(d=>
-  `<a class="card" href="${link(d)}"><article>${d.thumbs?`<div class="thumbs">${d.thumbs.map(t=>`<img src="${t}" alt="">`).join('')}</div>`:''}<h3>${d.title}</h3><p>${d.desc}</p><dl class="meta">${Object.entries(d.meta).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl></article></a>`).join('');
+  `<a class="card" href="${link(d)}"><article><div><h3>${d.title}<small>${d.ver}</small></h3><p>${d.desc}</p></div><span aria-hidden="true">›</span></article></a>`).join('');
 $('#list-theme').innerHTML=inCategory('theme').map(d=>
   `<a class="card" href="${link(d)}"><article><div class="cover"><img src="${d.thumbs[0]}" alt=""><span>${d.count}</span></div><h3>${d.title}</h3><p>${d.short}</p></article></a>`).join('');
 for(const c of ['extension','theme'])$('#m-'+c).innerHTML=inCategory(c).map(d=>`<a href="${link(d)}">${d.nav}</a>`).join('');
@@ -337,7 +448,7 @@ for(const [id,url] of [['#copy','https://github.com/mangolov3r/st_asmr'],['#copy
   setTimeout(()=>$('#toast').classList.remove('on'),2200);
 };
 function route(){
-  const h=location.hash.slice(1),v=['extension','theme','image','asmr','shelf','gardens','crystal','aether','sparkle','janwol'].includes(h)?h:'all';
+  const h=location.hash.slice(1),v=['extension','theme','image','persona','asmr','shelf','gardens','crystal','aether','sparkle','janwol'].includes(h)?h:'all';
   for(const x of document.querySelectorAll('main section'))x.hidden=!x.dataset.in.split(' ').includes(v);
   for(const a of document.querySelectorAll('#menu a'))a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
   for(const b of document.querySelectorAll('.m-fold'))if($('#'+b.getAttribute('aria-controls')).querySelector('[aria-current]'))fold(b,true);
@@ -374,6 +485,29 @@ document.querySelector('#c-all').onclick=()=>['light','dark'].forEach((m,i)=>set
    원본은 images/, 작은 미리보기는 images/thumb/ 에 같은 파일 이름으로 넣어요.
    gender: '여성' 또는 '남성'. tags: 원하는 만큼 적으면 필터 버튼이 자동으로 생겨요. 새 이미지는 맨 위에 추가하면 먼저 보여요. */
 const imageData=[
+  {type:'persona',file:'persona-01.webp',title:'페르소나 1',gender:'여성',tags:['2.5d','수인'],md:`## Appearance
+- **Species:** fox beastkin, young adult woman
+- **Hair:** very long, wavy platinum blonde with wispy bangs; pale pink ribbon
+- **Ears & tail:** white fox ears with pink inner fur; large fluffy white tail
+- **Eyes:** pale lavender-gray, long lashes
+- **Face:** fair skin, rosy cheeks, glossy pink lips
+
+## Outfit
+- Pastel pink tweed cropped jacket and matching skirt with gold buttons and pearl trim
+- Pink quilted chain shoulder bag
+- Pearl logo earrings, delicate gold bracelet`},
+  {type:'persona',file:'persona-02.webp',title:'페르소나 2',gender:'여성',tags:['2.5d','수인'],md:`## Appearance
+- **Species:** fox beastkin, young adult woman
+- **Hair:** very long, loosely waved ash blonde
+- **Ears & tail:** cream-beige fox ears; large fluffy tail
+- **Eyes:** gray-green, half-lidded; soft reddish eyeshadow
+- **Face:** fair skin, glossy rose-brown lips
+- **Nails:** long, pale, pointed
+
+## Outfit
+- Black sleeveless mock-neck crop top and black trousers
+- Black monogram zip jacket worn off the shoulders
+- Gold logo earring, necklace and belt buckle; chunky gold chain bracelet and rings`},
   {file:'hp-07.webp',title:'래번클로 · 금발',gender:'남성',tags:['해리포터','3d']},
   {file:'hp-01.webp',title:'그리핀도르 · 자줏빛 머리',gender:'여성',tags:['해리포터','3d']},
   {file:'hp-02.webp',title:'후플푸프 · 금발',gender:'여성',tags:['해리포터','3d']},
@@ -384,27 +518,39 @@ const imageData=[
 ];
 {
   const q=s=>document.querySelector(s),grid=q('#gallery'),box=q('#view');
-  const genders=['여성','남성'],allTags=[...new Set(imageData.flatMap(d=>d.tags))],picked=new Set();
+  const genders=['여성','남성'],picked=new Set();
   let gender='',view='3',shown=[],now=0,picking=false,busy=false;
   const sel=new Set();
+  const tabOf=()=>location.hash==='#persona'?'persona':'character';
+  let tab=tabOf();
+  const items=()=>imageData.filter(d=>(d.type||'character')===tab);
+  async function copy(text){
+    try{await navigator.clipboard.writeText(text)}catch{prompt('아래 내용을 복사해 주세요',text);return}
+    const t=q('#toast');t.textContent='외형묘사를 복사했어요';t.classList.add('on');
+    setTimeout(()=>t.classList.remove('on'),2200);
+  }
   try{const v=localStorage.getItem('gallery-view');if(['list','3','4'].includes(v))view=v}catch{}
   const tagsOf=d=>[d.gender,...d.tags];
   const chip=(t,label='#'+t)=>`<button type="button" data-tag="${t}" aria-pressed="${t===gender||picked.has(t)}">${label}</button>`;
   function render(){
-    shown=imageData.filter(d=>(!gender||d.gender===gender)&&[...picked].every(t=>d.tags.includes(t)));
+    shown=items().filter(d=>(!gender||d.gender===gender)&&[...picked].every(t=>d.tags.includes(t)));
     q('#g-count').textContent=shown.length+'장';
     q('#g-gender').innerHTML=['',...genders].map(g=>`<button type="button" data-v="${g}" aria-pressed="${g===gender}">${g||'전체'}</button>`).join('');
-    const pool=imageData.filter(d=>!gender||d.gender===gender);
-    q('#g-tags').innerHTML=allTags.map(t=>chip(t,`#${t}<small>${pool.filter(d=>d.tags.includes(t)).length}</small>`)).join('');
+    const pool=items().filter(d=>!gender||d.gender===gender);
+    q('#g-tags').innerHTML=[...new Set(items().flatMap(d=>d.tags))].map(t=>chip(t,`#${t}<small>${pool.filter(d=>d.tags.includes(t)).length}</small>`)).join('');
     for(const b of q('#g-view').children)b.setAttribute('aria-pressed',b.dataset.v===view);
-    grid.dataset.view=view;
-    grid.innerHTML=shown.map((d,i)=>`<article class="pic" style="padding:0"><button type="button" class="open" data-i="${i}" aria-label="${d.title} ${picking?'선택':'크게 보기'}"${picking?` aria-pressed="${sel.has(d.file)}"`:''}><img src="images/thumb/${d.file}" alt="${d.title}" loading="lazy"></button><div class="info"><h3>${d.title}</h3><div class="chips">${tagsOf(d).map(t=>chip(t)).join('')}</div></div></article>`).join('');
+    const p=tab==='persona';
+    grid.dataset.view=p?'persona':view;
+    grid.classList.toggle('persona',p);
+    q('#g-view').hidden=p;
+    for(const a of q('#g-tabs').children)a.hash===(p?'#persona':'#image')?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
+    grid.innerHTML=shown.map((d,i)=>`<article class="pic" style="padding:0"><button type="button" class="open" data-i="${i}" aria-label="${d.title} ${picking?'선택':'크게 보기'}"${picking?` aria-pressed="${sel.has(d.file)}"`:''}><img src="images/thumb/${d.file}" alt="${d.title}" loading="lazy"></button><div class="info">${p?'':`<h3>${d.title}</h3>`}<div class="chips">${tagsOf(d).map(t=>chip(t)).join('')}</div>${p?`<pre class="md" tabindex="0">${d.md}</pre><div class="p-bar"><button type="button" class="main" data-copy="${i}">외형묘사 복사</button><a class="btn" href="images/${d.file}" download>이미지 받기</a></div>`:''}</div></article>`).join('');
     q('#g-empty').hidden=shown.length>0;
     grid.classList.toggle('picking',picking);
     actions();
   }
   function actions(){
-    const filtered=shown.length<imageData.length,every=shown.length>0&&shown.every(d=>sel.has(d.file));
+    const filtered=shown.length<items().length,every=shown.length>0&&shown.every(d=>sel.has(d.file));
     q('#g-select').textContent=picking?'선택 취소':'선택하기';
     q('#g-select').setAttribute('aria-pressed',picking);
     q('#g-pickall').hidden=!picking;
@@ -445,6 +591,9 @@ const imageData=[
     q('#v-img').src=q('#v-down').href='images/'+d.file;
     q('#v-img').alt=d.title;
     q('#v-title').textContent=d.title;
+    q('#v-md').textContent=d.md||'';
+    q('#v-extra').hidden=!d.md;
+    box.classList.toggle('is-persona',!!d.md);
     q('#v-tags').innerHTML=tagsOf(d).map(t=>chip(t)).join('');
     if(!box.open)box.showModal();
   }
@@ -454,6 +603,8 @@ const imageData=[
   grid.onclick=e=>{
     const o=e.target.closest('.open'),t=e.target.closest('[data-tag]');
     if(t)return toggle(t.dataset.tag);
+    const cp=e.target.closest('[data-copy]');
+    if(cp)return copy(shown[+cp.dataset.copy].md);
     if(!o)return;
     if(!picking)return show(+o.dataset.i);
     const f=shown[+o.dataset.i].file,on=!sel.has(f);
@@ -494,7 +645,11 @@ const imageData=[
   let x=null;
   q('#v-img').ontouchstart=e=>x=e.touches.length===1?e.touches[0].clientX:null;
   q('#v-img').ontouchend=e=>{if(x===null)return;const dx=e.changedTouches[0].clientX-x;if(Math.abs(dx)>50)show(now+(dx<0?1:-1))};
-  addEventListener('hashchange',()=>box.close());
+  addEventListener('hashchange',()=>{
+    box.close();
+    if(tabOf()!==tab){tab=tabOf();gender='';picked.clear();sel.clear();picking=false;render()}
+  });
+  q('#v-copy').onclick=async e=>{const b=e.currentTarget;await copy(shown[now].md);b.textContent='복사됨';setTimeout(()=>b.textContent='외형묘사 복사',2000)};
   render();
 }
 </script>
