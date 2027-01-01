@@ -319,6 +319,16 @@ h1,h2,h3,.brand{color:var(--txt)}
 .chips button[aria-pressed=true]{background:#f8dfbd;border-color:#f8dfbd;color:#5c4025}
 .seg button[aria-pressed=true],.g-tools .seg button[aria-pressed=true]{background:#fff;color:#5c4025}
 #toast{background:#6b5848}
+
+/* ── 작은 목록형 ── */
+#gallery[data-view=list]{gap:0}
+main:not([data-page=all]) [data-view=list] .pic{grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:center;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:8px 0!important}
+main:not([data-page=all]) [data-view=list] .pic .open{width:64px;height:64px;min-height:0;border-radius:10px}
+main:not([data-page=all]) [data-view=list] .info{gap:6px;padding:0}
+[data-view=list] .info .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:8px}
+[data-view=list] .info .chips button{flex:none;min-height:0;border:0;padding:0;background:none;color:var(--sub);font-size:.8rem}
+[data-view=list] .p-bar{display:flex;gap:6px}
+[data-view=list] .p-bar>*{min-height:30px;padding:2px 14px;font-size:.8rem;border-radius:8px}
 </style>
 </head>
 <body>
